@@ -52,7 +52,7 @@
   nav.navi .drop .sub:hover { background:#1b3a57; color:#f0d47a; }
   nav.navi .drop .sub small { display:block; color:#a7b6c8; font-size:.76rem; margin-top:1px; }
   nav.navi .drop .fly { display:none; position:absolute; left:100%; top:0; background:#12283f; border:1px solid #23405e; border-radius:10px; box-shadow:0 10px 26px rgba(11,42,74,.28); padding:7px; min-width:210px; }
-  nav.navi .drop .sub:hover .fly, nav.navi .drop .sub:focus-within .fly { display:block; }
+  nav.navi .drop .sub:hover .fly, nav.navi .drop .sub:focus-within .fly, nav.navi .drop .sub.open .fly { display:block; }
   nav.navi .menu:last-child .drop { left:auto; right:0; }
   nav.navi .menu:last-child .fly { left:auto; right:100%; }
   @media (max-width:560px) { nav.navi .bar { gap:13px; padding:11px 14px; } nav.navi .brand { font-size:.92rem; } nav.navi a { font-size:.86rem; } nav.navi .drop { min-width:200px; } }
@@ -312,7 +312,10 @@ function Navigator() {
     className: "drop"
   }, m.items.map(it => it.children ? React.createElement("span", {
     className: "sub",
-    key: it.label
+    key: it.label,
+    onClick: e => {
+      e.currentTarget.classList.toggle('open');
+    }
   }, it.label, React.createElement("small", null, it.sub), React.createElement("span", {
     className: "fly"
   }, it.children.map(ch => React.createElement("a", {
