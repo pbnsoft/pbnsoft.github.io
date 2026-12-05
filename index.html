@@ -117,7 +117,8 @@
   nav.navi .bar .navicon { width:24px; height:24px; padding:5px; }
   nav.navi .drop .navicon { width:29px; height:29px; padding:6.5px; }
   nav.navi a:hover .navicon, nav.navi a:focus .navicon { background:var(--gold); color:#0a1826; }
-  nav.navi .drop .sub { display:flex; gap:9px; align-items:center; }
+  nav.navi .drop .sub { display:flex; gap:11px; align-items:center; }
+  nav.navi .drop .sub:hover > .navicon { background:var(--gold); color:#0a1826; }
   nav.navi .themebtn { background:transparent; border:1px solid rgba(255,255,255,.5); color:#fff; border-radius:999px; padding:5px 12px; font-size:.82rem; cursor:pointer; font-family:inherit; }
   nav.navi .themebtn:hover { border-color:var(--gold); color:var(--gold); }
   nav.navi .drop { display:none; position:absolute; top:100%; left:0; background:var(--menu-bg); border:1px solid var(--card-border); border-radius:10px; box-shadow:0 10px 26px rgba(11,42,74,.28); padding:7px; min-width:230px; }
@@ -125,7 +126,7 @@
   nav.navi .drop a { color:var(--ink); padding:8px 11px; border-radius:7px; font-size:.9rem; }
   nav.navi .drop a:hover { background:var(--menu-hover); color:var(--head); }
   nav.navi .drop a small { display:block; color:var(--muted); font-size:.76rem; margin-top:1px; }
-  nav.navi .drop .sub { position:relative; display:block; color:var(--ink); padding:8px 11px; border-radius:7px; font-size:.9rem; cursor:pointer; }
+  nav.navi .drop .sub { position:relative; color:var(--ink); padding:8px 11px; border-radius:7px; font-size:.9rem; cursor:pointer; }
   nav.navi .drop .sub:hover { background:var(--menu-hover); color:var(--head); }
   nav.navi .drop .sub small { display:block; color:var(--muted); font-size:.76rem; margin-top:1px; }
   nav.navi .drop .fly { display:none; position:absolute; left:100%; top:0; background:var(--menu-bg); border:1px solid var(--card-border); border-radius:10px; box-shadow:0 10px 26px rgba(11,42,74,.28); padding:7px; min-width:210px; }
