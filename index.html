@@ -66,7 +66,7 @@
   .player { position:relative; padding-top:56.25%; border-radius:12px; overflow:hidden; margin:0 0 14px; box-shadow:0 6px 22px rgba(0,0,0,.35); background:#000; }
   .player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
   .links { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 12px; -webkit-overflow-scrolling:touch; }
-  .links .card { flex:0 0 252px; scroll-snap-align:start; }
+  .links a { flex:0 0 252px; scroll-snap-align:start; }
   .links a { display:flex; gap:14px; align-items:center; background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:14px 16px; text-decoration:none; color:var(--ink); box-shadow:0 1px 6px rgba(11,42,74,.05); }
   .links a:hover { border-color:var(--gold); }
   .links .ic { flex:none; width:46px; height:46px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:var(--ic-bg); }
@@ -101,7 +101,7 @@
   html { scroll-behavior:smooth; }
   section, h3, .ed { scroll-margin-top:64px; }
   footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:34px; line-height:1.7; }
-  @media (max-width:560px) { .buy { justify-content:center; } .links .card, .chips a { flex-basis:78vw; } }
+  @media (max-width:560px) { .buy { justify-content:center; } .links a, .chips a { flex-basis:78vw; } }
 </style>
 <script>try { document.documentElement.dataset.theme = localStorage.getItem('pbn-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
 window.addEventListener('hashchange', function () {
