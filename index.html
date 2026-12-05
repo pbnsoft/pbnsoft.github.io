@@ -49,7 +49,7 @@
   nav.navi .themebtn { background:transparent; border:1px solid rgba(255,255,255,.5); color:#fff; border-radius:999px; padding:5px 12px; font-size:.82rem; cursor:pointer; font-family:inherit; }
   nav.navi .themebtn:hover { border-color:var(--gold); color:var(--gold); }
   nav.navi .drop { display:none; position:absolute; top:100%; left:0; background:var(--menu-bg); border:1px solid var(--card-border); border-radius:10px; box-shadow:0 10px 26px rgba(11,42,74,.28); padding:7px; min-width:230px; }
-  nav.navi .menu:hover .drop, nav.navi .menu:focus-within .drop { display:block; }
+  nav.navi .menu:hover .drop, nav.navi .menu:focus-within .drop, nav.navi .menu.open .drop { display:block; z-index:30; }
   nav.navi .drop a { display:block; color:var(--ink); padding:8px 11px; border-radius:7px; font-size:.9rem; }
   nav.navi .drop a:hover { background:var(--menu-hover); color:var(--head); }
   nav.navi .drop a small { display:block; color:var(--muted); font-size:.76rem; margin-top:1px; }
@@ -332,9 +332,20 @@ function Navigator() {
     className: "menu",
     key: m.label
   }, React.createElement("a", {
-    href: m.href
+    href: m.href,
+    onClick: e => {
+      const menu = e.currentTarget.parentElement;
+      if (window.matchMedia('(hover: none)').matches && !menu.classList.contains('open')) {
+        e.preventDefault();
+        document.querySelectorAll('nav.navi .menu.open').forEach(x => x.classList.remove('open'));
+        menu.classList.add('open');
+      }
+    }
   }, m.label, " \u25BE"), React.createElement("span", {
-    className: "drop"
+    className: "drop",
+    onClick: e => {
+      if (e.target.closest('a')) e.currentTarget.closest('.menu').classList.remove('open');
+    }
   }, m.items.map(it => it.children ? React.createElement("span", {
     className: "sub",
     key: it.label,
