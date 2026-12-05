@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bala Natarajan — Ideas That Refused to Die</title>
+<meta name="description" content="Bala Natarajan — Senior Technical Architect, patented inventor, and author of Ideas That Refused to Die. Edition 2.0 arrives February 12, 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pbnsoft.github.io/">
+<meta property="og:title" content="Bala Natarajan — Ideas That Refused to Die">
+<meta property="og:description" content="Eight ideas, one pattern map — rebuilt with AI agents, working models, and honest numbers. Edition 2.0 arrives February 12, 2027.">
+<meta property="og:image" content="https://pbnsoft.github.io/cover-v2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bala Natarajan — Ideas That Refused to Die">
+<meta name="twitter:description" content="Eight ideas, one pattern map — rebuilt with AI agents, working models, and honest numbers. Edition 2.0 arrives February 12, 2027.">
+<meta name="twitter:image" content="https://pbnsoft.github.io/cover-v2.jpg">
 <meta name="description" content="Bala Natarajan — author of Ideas That Refused to Die (Editions 1.0 and 2.0), Senior Technical Architect and patented inventor. Book, films, code, and patent.">
 <style>
   :root { --ink:#e9eef5; --muted:#a7b6c8; --gold:#d4af37; --card:#12283f; --bg:#0a1826; --navy:#0b2a4a; --head:#f0d47a; --card-border:#23405e; --btn:#1f4e79; --ic-bg:#1b3a57; --soon-border:#33506f; --menu-bg:#12283f; --menu-hover:#1b3a57; }
@@ -32,6 +42,19 @@
   .buy a { background:var(--btn); color:#fff; text-decoration:none; padding:9px 16px; border-radius:999px; font-size:.9rem; display:inline-flex; align-items:center; gap:7px; }
   .buy a.gold { background:var(--gold); color:#221c05; }
   h3 { color:var(--head); font-size:1.05rem; letter-spacing:.04em; text-transform:uppercase; margin:28px 0 10px; }
+  .count { text-align:center; font-size:1rem; margin:10px 0 2px; color:var(--muted); }
+  .count strong { color:var(--head); font-variant-numeric:tabular-nums; }
+  .chips { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .chips a { display:block; background:var(--card); border:1px solid var(--card-border); border-left:5px solid var(--c,#888); border-radius:12px; padding:13px 15px; text-decoration:none; color:var(--ink); box-shadow:0 1px 6px rgba(11,42,74,.05); }
+  .chips a:hover { border-color:var(--gold); }
+  .chips .t { font-weight:700; display:block; font-size:.97rem; }
+  .chips .d { color:var(--muted); font-size:.85rem; line-height:1.4; display:block; margin-top:2px; }
+  .chips .go { color:var(--head); font-size:.8rem; display:block; margin-top:6px; }
+  blockquote.review { margin:0; background:var(--card); border:1px solid var(--card-border); border-left:5px solid var(--gold); border-radius:12px; padding:16px 18px; font-size:1rem; line-height:1.6; }
+  blockquote.review footer { text-align:left; margin-top:10px; font-size:.85rem; }
+  blockquote.review a { color:var(--head); }
+  .sharebar { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:30px; }
+  .sharebar a, .sharebar button { background:var(--btn); color:#fff; border:none; text-decoration:none; padding:9px 16px; border-radius:999px; font-size:.88rem; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:7px; }
   .player { position:relative; padding-top:56.25%; border-radius:12px; overflow:hidden; margin:0 0 14px; box-shadow:0 6px 22px rgba(0,0,0,.35); background:#000; }
   .player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
   .links { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
@@ -69,7 +92,7 @@
   html { scroll-behavior:smooth; }
   section, h3, .ed { scroll-margin-top:64px; }
   footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:34px; line-height:1.7; }
-  @media (max-width:560px) { .buy { justify-content:center; } .links { grid-template-columns:1fr; } }
+  @media (max-width:560px) { .buy { justify-content:center; } .links { grid-template-columns:1fr; } .chips { grid-template-columns:1fr; } }
 </style>
 <script>try { document.documentElement.dataset.theme = localStorage.getItem('pbn-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
 window.addEventListener('hashchange', function () {
@@ -518,7 +541,7 @@ function BookPanel({
   }, editions.map(ed => /*#__PURE__*/React.createElement(EditionCard, {
     key: ed.id,
     ed: ed
-  }))), only ? /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("a", {
+  }))), /*#__PURE__*/React.createElement(Countdown, null), only ? /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("a", {
     href: "#book",
     onClick: e => {
       e.preventDefault();
@@ -589,6 +612,130 @@ function WatchSection() {
 function Footer() {
   return /*#__PURE__*/React.createElement("footer", null, "Bentonville, Arkansas", /*#__PURE__*/React.createElement("br", null), "© 2026 Bala Natarajan");
 }
+const IDEAS = [{
+  name: 'GasPath',
+  color: '#0b6bc7',
+  hook: 'Reserve corridors and pipelines that route crude oil and refined products around closed sea lanes',
+  demo: 'https://is.gd/pbngaspath'
+}, {
+  name: 'Appliance Passport',
+  color: '#ea580c',
+  hook: 'A passport and a VIN-style ID number for every appliance — its history travels with it',
+  demo: 'https://is.gd/pbnappliance2'
+}, {
+  name: 'Care',
+  color: '#be185d',
+  hook: 'A customer-care assistant designed around what she will not do',
+  demo: 'https://is.gd/pbncare'
+}, {
+  name: 'Clean Energy',
+  color: '#15803d',
+  hook: 'Wind turbines on moving cars, tested honestly — the model says it loses, and the book prints that',
+  demo: 'https://is.gd/pbnenergy'
+}, {
+  name: 'Claim Processing',
+  color: '#7c3aed',
+  hook: 'A validation gate that catches bad claims before they enter the system',
+  demo: 'https://is.gd/pbnclaims'
+}, {
+  name: 'Circuit Breaker',
+  color: '#ca8a04',
+  hook: 'Trip switches that stop one failing service from cascading through everything',
+  demo: 'https://is.gd/pbnbreaker'
+}, {
+  name: 'Visual Shipper',
+  color: '#7c4a21',
+  hook: 'Computer vision that checks what is actually in the box before it ships',
+  demo: 'https://is.gd/pbnshipper'
+}, {
+  name: 'ProLiant Analyzer',
+  color: '#4338ca',
+  hook: 'Finding the failure hiding in server support data before the outage',
+  demo: 'https://is.gd/pbnproliant'
+}];
+
+function Countdown() {
+  const target = new Date('2027-02-12T00:00:00-06:00').getTime();
+  const [now, setNow] = React.useState(Date.now());
+  React.useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  const diff = target - now;
+  if (diff <= 0) return React.createElement("p", {
+    className: "count"
+  }, "Edition 2.0 is here — Kindle, paperback, and hardcover out now.");
+  const d = Math.floor(diff / 86400000),
+    h = Math.floor(diff / 3600000) % 24,
+    m = Math.floor(diff / 60000) % 60,
+    sec = Math.floor(diff / 1000) % 60;
+  const pad = n => String(n).padStart(2, '0');
+  return React.createElement("p", {
+    className: "count"
+  }, "Edition 2.0 arrives in ", React.createElement("strong", null, d + " days " + pad(h) + ":" + pad(m) + ":" + pad(sec)));
+}
+
+function InsideSection() {
+  return React.createElement(React.Fragment, null, React.createElement("h3", null, "Inside the book"), React.createElement("div", {
+    className: "chips"
+  }, IDEAS.map(i => React.createElement("a", {
+    key: i.name,
+    href: i.demo,
+    target: "_blank",
+    rel: "noopener",
+    style: {
+      '--c': i.color
+    }
+  }, React.createElement("span", {
+    className: "t"
+  }, i.name), React.createElement("span", {
+    className: "d"
+  }, i.hook), React.createElement("span", {
+    className: "go"
+  }, "Try the live demo \u2192")))));
+}
+
+function ReviewsSection() {
+  return React.createElement(React.Fragment, null, React.createElement("h3", null, "Reviews"), React.createElement("blockquote", {
+    className: "review"
+  }, "\u201CIts strongest organizing principle is the insistence that an idea should face operational constraints, not merely sound persuasive.\u201D", React.createElement("footer", null, "\u2014 FeedbackFrontier editorial assessment (AI) \u00B7 ", React.createElement("a", {
+    href: "https://www.feedbackfrontier.com/reviews/ideas-that-refused-to-die-50e0",
+    target: "_blank",
+    rel: "noopener"
+  }, "Read the full review"))));
+}
+
+function ShareBar() {
+  const [copied, setCopied] = React.useState(false);
+  const url = 'https://pbnsoft.github.io/';
+  const text = 'Ideas That Refused to Die — eight ideas rebuilt with AI agents and working models. Edition 2.0 arrives February 12, 2027.';
+  const copy = () => {
+    try {
+      navigator.clipboard.writeText(url).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      });
+    } catch (e) {}
+  };
+  return React.createElement("div", {
+    className: "sharebar"
+  }, React.createElement("a", {
+    href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url),
+    target: "_blank",
+    rel: "noopener"
+  }, "Share on LinkedIn"), React.createElement("a", {
+    href: 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text),
+    target: "_blank",
+    rel: "noopener"
+  }, "Share on X"), React.createElement("a", {
+    href: 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url),
+    target: "_blank",
+    rel: "noopener"
+  }, "Share on WhatsApp"), React.createElement("button", {
+    onClick: copy
+  }, copied ? 'Link copied' : 'Copy link'));
+}
+
 function App() {
   const [only, setOnly] = React.useState(() => location.hash === '#book-1' ? '1.0' : location.hash === '#book-2' ? '2.0' : null);
   React.useEffect(() => {
@@ -600,11 +747,11 @@ function App() {
     className: "wrap"
   }, /*#__PURE__*/React.createElement(Header, null), /*#__PURE__*/React.createElement(BookPanel, {
     only: only
-  }), /*#__PURE__*/React.createElement(WatchSection, null), /*#__PURE__*/React.createElement(LinkSection, {
+  }), /*#__PURE__*/React.createElement(InsideSection, null), /*#__PURE__*/React.createElement(WatchSection, null), /*#__PURE__*/React.createElement(ReviewsSection, null), /*#__PURE__*/React.createElement(LinkSection, {
     id: "connect",
     title: "Connect",
     items: CONNECT
-  }), /*#__PURE__*/React.createElement(Footer, null)));
+  }), /*#__PURE__*/React.createElement(ShareBar, null), /*#__PURE__*/React.createElement(Footer, null)));
 }
 createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));
 </script>
