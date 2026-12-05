@@ -62,7 +62,7 @@
   nav.navi .menu:last-child .fly { left:auto; right:100%; }
   @media (max-width:560px) { nav.navi .bar { gap:13px; padding:11px 14px; } nav.navi .brand { font-size:.92rem; } nav.navi a { font-size:.86rem; } nav.navi .drop { min-width:200px; } }
   html { scroll-behavior:smooth; }
-  section, h3 { scroll-margin-top:64px; }
+  section, h3, .ed { scroll-margin-top:64px; }
   footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:34px; line-height:1.7; }
   @media (max-width:560px) { .buy { justify-content:center; } .links { grid-template-columns:1fr; } }
 </style>
@@ -360,7 +360,8 @@ function EditionCard({
   ed
 }) {
   return /*#__PURE__*/React.createElement("div", {
-    className: "ed"
+    className: "ed",
+    id: 'book-' + ed.id[0]
   }, /*#__PURE__*/React.createElement("img", {
     src: ed.cover,
     alt: ed.alt
