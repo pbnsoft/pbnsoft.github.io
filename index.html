@@ -37,6 +37,13 @@
   .links .ic { flex:none; width:46px; height:46px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:#f1ede1; }
   .links .t { font-weight:700; display:block; font-size:.97rem; }
   .links .d { color:var(--muted); font-size:.85rem; line-height:1.4; display:block; margin-top:2px; }
+  nav.navi { position:sticky; top:0; z-index:10; background:var(--navy); box-shadow:0 2px 10px rgba(11,42,74,.25); }
+  nav.navi .bar { max-width:820px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:22px; }
+  nav.navi .brand { color:#fff; font-weight:700; font-size:1rem; letter-spacing:.02em; margin-right:auto; }
+  nav.navi a { color:#dbe6f2; text-decoration:none; font-size:.92rem; }
+  nav.navi a:hover { color:var(--gold); }
+  html { scroll-behavior:smooth; }
+  section, h3 { scroll-margin-top:64px; }
   footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:34px; line-height:1.7; }
   @media (max-width:560px) { .buy { justify-content:center; } .links { grid-template-columns:1fr; } }
 </style>
@@ -221,6 +228,22 @@ function Icon({
 }
 
 /* ---------- components ---------- */
+function Navigator() {
+  return React.createElement("nav", {
+    className: "navi"
+  }, React.createElement("div", {
+    className: "bar"
+  }, React.createElement("span", {
+    className: "brand"
+  }, "Bala Natarajan"), React.createElement("a", {
+    href: "#book"
+  }, "Book"), React.createElement("a", {
+    href: "#watch"
+  }, "Watch"), React.createElement("a", {
+    href: "#connect"
+  }, "Connect")));
+}
+
 function Header() {
   return /*#__PURE__*/React.createElement("header", null, /*#__PURE__*/React.createElement("h1", null, "Bala Natarajan"), /*#__PURE__*/React.createElement("p", {
     className: "headline"
@@ -253,6 +276,7 @@ function EditionCard({
 }
 function BookPanel() {
   return /*#__PURE__*/React.createElement("section", {
+    id: "book",
     className: "book"
   }, /*#__PURE__*/React.createElement("h2", null, "Ideas That Refused to Die"), /*#__PURE__*/React.createElement("p", {
     className: "sub"
@@ -287,10 +311,13 @@ function LinkCard({
   }, item.desc)));
 }
 function LinkSection({
+  id,
   title,
   items
 }) {
-  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h3", null, title), /*#__PURE__*/React.createElement("div", {
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h3", {
+    id: id
+  }, title), /*#__PURE__*/React.createElement("div", {
     className: "links"
   }, items.map(item => /*#__PURE__*/React.createElement(LinkCard, {
     key: item.title,
@@ -301,15 +328,17 @@ function Footer() {
   return /*#__PURE__*/React.createElement("footer", null, "Bentonville, Arkansas", /*#__PURE__*/React.createElement("br", null), "© 2026 Bala Natarajan");
 }
 function App() {
-  return /*#__PURE__*/React.createElement("div", {
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Navigator, null), /*#__PURE__*/React.createElement("div", {
     className: "wrap"
   }, /*#__PURE__*/React.createElement(Header, null), /*#__PURE__*/React.createElement(BookPanel, null), /*#__PURE__*/React.createElement(LinkSection, {
+    id: "watch",
     title: "Watch",
     items: WATCH
   }), /*#__PURE__*/React.createElement(LinkSection, {
+    id: "connect",
     title: "Connect",
     items: CONNECT
-  }), /*#__PURE__*/React.createElement(Footer, null));
+  }), /*#__PURE__*/React.createElement(Footer, null)));
 }
 createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));
 </script>
