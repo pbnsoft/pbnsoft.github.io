@@ -66,7 +66,17 @@
   footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:34px; line-height:1.7; }
   @media (max-width:560px) { .buy { justify-content:center; } .links { grid-template-columns:1fr; } }
 </style>
-<script>try { document.documentElement.dataset.theme = localStorage.getItem('pbn-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('pbn-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+window.addEventListener('hashchange', function () {
+  setTimeout(function () {
+    try {
+      if (/^#[\w-]+$/.test(location.hash)) {
+        var el = document.querySelector(location.hash);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    } catch (e) {}
+  }, 120);
+});</script>
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 </head>
