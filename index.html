@@ -43,6 +43,13 @@
   .buy a { background:var(--btn); color:#fff; text-decoration:none; padding:9px 16px; border-radius:999px; font-size:.9rem; display:inline-flex; align-items:center; gap:7px; }
   .buy a.gold { background:var(--gold); color:#221c05; }
   h3 { color:var(--head); font-size:1.05rem; letter-spacing:.04em; text-transform:uppercase; margin:28px 0 10px; }
+  .stats { display:flex; flex-wrap:wrap; justify-content:center; gap:14px 34px; margin:20px 0 4px; }
+  .stats .st { text-align:center; }
+  .stats .n { display:block; font-size:1.35rem; font-weight:800; color:var(--head); }
+  .stats .l { display:block; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; margin-top:2px; }
+  .about p { max-width:720px; margin:0 auto 12px; line-height:1.65; color:var(--ink); }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px; }
+  .tags span { border:1px solid var(--card-border); background:var(--card); color:var(--ink); border-radius:999px; padding:5px 13px; font-size:.82rem; }
   .count { text-align:center; font-size:1rem; margin:10px 0 2px; color:var(--muted); }
   .count strong { color:var(--head); font-variant-numeric:tabular-nums; }
   .chips { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 12px; -webkit-overflow-scrolling:touch; }
@@ -528,7 +535,7 @@ function Header() {
     className: "headline"
   }, "Author of ", /*#__PURE__*/React.createElement("em", null, "Ideas That Refused to Die"), " · Senior Technical Architect & Patented Inventor · AI Agents & Innovation — rebuilding enterprise ideas with working models, not hype"), /*#__PURE__*/React.createElement("div", {
     className: "rule"
-  }));
+  }), /*#__PURE__*/React.createElement(StatsBar, null));
 }
 function EditionCard({
   ed
@@ -781,6 +788,47 @@ function ShareBar() {
   }, copied ? 'Link copied' : 'Copy link'));
 }
 
+const STATS = [{
+  n: '30',
+  l: 'Years in enterprise software'
+}, {
+  n: 'US Patent',
+  l: '10,984,184 B2 \u00B7 granted'
+}, {
+  n: '2',
+  l: 'Book editions'
+}, {
+  n: '17',
+  l: 'Working models built'
+}, {
+  n: '20+',
+  l: 'LinkedIn articles'
+}];
+const TAGS = ['Technical Architecture', 'Spec-Driven Development', 'AI Agents', 'Distributed Systems', 'Enterprise Modernization', 'GitHub Copilot'];
+
+function StatsBar() {
+  return React.createElement("div", {
+    className: "stats"
+  }, STATS.map(st => React.createElement("div", {
+    className: "st",
+    key: st.l
+  }, React.createElement("span", {
+    className: "n"
+  }, st.n), React.createElement("span", {
+    className: "l"
+  }, st.l))));
+}
+
+function AboutSection() {
+  return React.createElement("div", {
+    className: "about"
+  }, React.createElement("h3", null, "About"), React.createElement("p", null, "Balasubramanian \u201CBala\u201D Natarajan is a Senior Technical Architect with 30 years in enterprise software. He has built and modernized large systems at Walmart, Change Healthcare, and Hexaware Technologies, where he leads an eight-person team delivering a mobile-first investor platform through spec-driven, AI-assisted development."), React.createElement("p", null, "His discipline is simple: an idea earns its place only when it survives contact with real constraints. That discipline produced a granted US patent (US 10,984,184 B2) and ", React.createElement("em", null, "Ideas That Refused to Die"), " \u2014 eight enterprise ideas, each rebuilt with AI agents, honest numbers, and a working model anyone can run. He lives in Bentonville, Arkansas."), React.createElement("div", {
+    className: "tags"
+  }, TAGS.map(t => React.createElement("span", {
+    key: t
+  }, t))));
+}
+
 function App() {
   const [only, setOnly] = React.useState(() => location.hash === '#book-1' ? '1.0' : location.hash === '#book-2' ? '2.0' : null);
   React.useEffect(() => {
@@ -792,7 +840,7 @@ function App() {
     className: "wrap"
   }, /*#__PURE__*/React.createElement(Header, null), /*#__PURE__*/React.createElement(BookPanel, {
     only: only
-  }), /*#__PURE__*/React.createElement(InsideSection, null), /*#__PURE__*/React.createElement(WatchSection, null), /*#__PURE__*/React.createElement(ReviewsSection, null), /*#__PURE__*/React.createElement(LinkSection, {
+  }), /*#__PURE__*/React.createElement(InsideSection, null), /*#__PURE__*/React.createElement(WatchSection, null), /*#__PURE__*/React.createElement(ReviewsSection, null), /*#__PURE__*/React.createElement(AboutSection, null), /*#__PURE__*/React.createElement(LinkSection, {
     id: "connect",
     title: "Connect",
     items: CONNECT
