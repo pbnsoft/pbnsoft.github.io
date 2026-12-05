@@ -48,7 +48,6 @@
 <noscript><p style="text-align:center;font-family:Georgia,serif;padding:40px 20px;">Bala Natarajan — author of <em>Ideas That Refused to Die</em>. Book and links: <a href="https://www.amazon.com/author/booksbybala">amazon.com/author/booksbybala</a></p></noscript>
 
 <script>
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 const {
   createRoot
 } = ReactDOM;
@@ -147,81 +146,75 @@ function Icon({
   };
   switch (name) {
     case 'youtube':
-      return /*#__PURE__*/_jsx("svg", {
+      return /*#__PURE__*/React.createElement("svg", {
         ...common,
         viewBox: "0 0 24 24",
-        fill: "#FF0000",
-        children: /*#__PURE__*/_jsx("path", {
-          d: "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
-        })
-      });
+        fill: "#FF0000"
+      }, /*#__PURE__*/React.createElement("path", {
+        d: "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+      }));
     case 'playlist':
-      return /*#__PURE__*/_jsxs("svg", {
+      return /*#__PURE__*/React.createElement("svg", {
         ...common,
         viewBox: "0 0 24 24",
         fill: "none",
         stroke: "#FF0000",
         strokeWidth: "2",
-        strokeLinecap: "round",
-        children: [/*#__PURE__*/_jsx("path", {
-          d: "M3 6h12M3 10h12M3 14h8"
-        }), /*#__PURE__*/_jsx("path", {
-          d: "M15 14.5v6l5-3z",
-          fill: "#FF0000",
-          stroke: "none"
-        })]
-      });
+        strokeLinecap: "round"
+      }, /*#__PURE__*/React.createElement("path", {
+        d: "M3 6h12M3 10h12M3 14h8"
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M15 14.5v6l5-3z",
+        fill: "#FF0000",
+        stroke: "none"
+      }));
     case 'linkedin':
-      return /*#__PURE__*/_jsx("svg", {
+      return /*#__PURE__*/React.createElement("svg", {
         ...common,
         viewBox: "0 0 24 24",
-        fill: "#0A66C2",
-        children: /*#__PURE__*/_jsx("path", {
-          d: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-        })
-      });
+        fill: "#0A66C2"
+      }, /*#__PURE__*/React.createElement("path", {
+        d: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+      }));
     case 'github':
-      return /*#__PURE__*/_jsx("svg", {
+      return /*#__PURE__*/React.createElement("svg", {
         ...common,
         viewBox: "0 0 24 24",
-        fill: "#181717",
-        children: /*#__PURE__*/_jsx("path", {
-          d: "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-        })
-      });
+        fill: "#181717"
+      }, /*#__PURE__*/React.createElement("path", {
+        d: "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+      }));
     case 'code':
-      return /*#__PURE__*/_jsx("svg", {
+      return /*#__PURE__*/React.createElement("svg", {
         ...common,
         viewBox: "0 0 24 24",
         fill: "none",
         stroke: "#181717",
         strokeWidth: "2.2",
         strokeLinecap: "round",
-        strokeLinejoin: "round",
-        children: /*#__PURE__*/_jsx("path", {
-          d: "M8 6l-5 6 5 6M16 6l5 6-5 6"
-        })
-      });
+        strokeLinejoin: "round"
+      }, /*#__PURE__*/React.createElement("path", {
+        d: "M8 6l-5 6 5 6M16 6l5 6-5 6"
+      }));
     case 'patent':
-      return /*#__PURE__*/_jsxs("svg", {
+      return /*#__PURE__*/React.createElement("svg", {
         ...common,
         viewBox: "0 0 24 24",
-        fill: "#ca8a04",
-        children: [/*#__PURE__*/_jsx("path", {
-          d: "M12 1.8l2.3 2 3-.3 1 2.9 2.7 1.3-1.2 2.8 1.2 2.8-2.7 1.3-1 2.9-3-.3-2.3 2-2.3-2-3 .3-1-2.9L3 13.3 4.2 10.5 3 7.7l2.7-1.3 1-2.9 3 .3z"
-        }), /*#__PURE__*/_jsx("circle", {
-          cx: "12",
-          cy: "10.5",
-          r: "4.4",
-          fill: "#f6f4ee"
-        }), /*#__PURE__*/_jsx("path", {
-          d: "M12 7.6l.9 1.8 2 .3-1.45 1.4.35 2L12 12.1l-1.8 1-.35-2L8.4 9.7l2-.3z",
-          fill: "#ca8a04"
-        }), /*#__PURE__*/_jsx("path", {
-          d: "M8.2 15.6L6.4 22l3.3-1.9L12 22l-1.2-6.4zM15.8 15.6L17.6 22l-3.3-1.9L12 22l1.2-6.4z",
-          opacity: ".85"
-        })]
-      });
+        fill: "#ca8a04"
+      }, /*#__PURE__*/React.createElement("path", {
+        d: "M12 1.8l2.3 2 3-.3 1 2.9 2.7 1.3-1.2 2.8 1.2 2.8-2.7 1.3-1 2.9-3-.3-2.3 2-2.3-2-3 .3-1-2.9L3 13.3 4.2 10.5 3 7.7l2.7-1.3 1-2.9 3 .3z"
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "12",
+        cy: "10.5",
+        r: "4.4",
+        fill: "#f6f4ee"
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M12 7.6l.9 1.8 2 .3-1.45 1.4.35 2L12 12.1l-1.8 1-.35-2L8.4 9.7l2-.3z",
+        fill: "#ca8a04"
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M8.2 15.6L6.4 22l3.3-1.9L12 22l-1.2-6.4zM15.8 15.6L17.6 22l-3.3-1.9L12 22l1.2-6.4z",
+        opacity: ".85"
+      }));
     default:
       return null;
   }
@@ -229,129 +222,96 @@ function Icon({
 
 /* ---------- components ---------- */
 function Header() {
-  return /*#__PURE__*/_jsxs("header", {
-    children: [/*#__PURE__*/_jsx("h1", {
-      children: "Bala Natarajan"
-    }), /*#__PURE__*/_jsxs("p", {
-      className: "headline",
-      children: ["Author of ", /*#__PURE__*/_jsx("em", {
-        children: "Ideas That Refused to Die"
-      }), " · Senior Technical Architect & Patented Inventor · AI Agents & Innovation — rebuilding enterprise ideas with working models, not hype"]
-    }), /*#__PURE__*/_jsx("div", {
-      className: "rule"
-    })]
-  });
+  return /*#__PURE__*/React.createElement("header", null, /*#__PURE__*/React.createElement("h1", null, "Bala Natarajan"), /*#__PURE__*/React.createElement("p", {
+    className: "headline"
+  }, "Author of ", /*#__PURE__*/React.createElement("em", null, "Ideas That Refused to Die"), " · Senior Technical Architect & Patented Inventor · AI Agents & Innovation — rebuilding enterprise ideas with working models, not hype"), /*#__PURE__*/React.createElement("div", {
+    className: "rule"
+  }));
 }
 function EditionCard({
   ed
 }) {
-  return /*#__PURE__*/_jsxs("div", {
-    className: "ed",
-    children: [/*#__PURE__*/_jsx("img", {
-      src: ed.cover,
-      alt: ed.alt
-    }), /*#__PURE__*/_jsx("div", {
-      className: "cap",
-      children: ed.caption
-    }), /*#__PURE__*/_jsx("div", {
-      className: "avail",
-      children: ed.avail
-    }), /*#__PURE__*/_jsx("div", {
-      className: "fmts",
-      children: ed.formats.map(f => f.soon ? /*#__PURE__*/_jsx("span", {
-        className: "soon",
-        children: f.label
-      }, f.label) : /*#__PURE__*/_jsx("a", {
-        className: f.gold ? 'gold' : '',
-        href: f.href,
-        children: f.label
-      }, f.label))
-    })]
-  });
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ed"
+  }, /*#__PURE__*/React.createElement("img", {
+    src: ed.cover,
+    alt: ed.alt
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "cap"
+  }, ed.caption), /*#__PURE__*/React.createElement("div", {
+    className: "avail"
+  }, ed.avail), /*#__PURE__*/React.createElement("div", {
+    className: "fmts"
+  }, ed.formats.map(f => f.soon ? /*#__PURE__*/React.createElement("span", {
+    key: f.label,
+    className: "soon"
+  }, f.label) : /*#__PURE__*/React.createElement("a", {
+    key: f.label,
+    className: f.gold ? 'gold' : '',
+    href: f.href
+  }, f.label))));
 }
 function BookPanel() {
-  return /*#__PURE__*/_jsxs("section", {
-    className: "book",
-    children: [/*#__PURE__*/_jsx("h2", {
-      children: "Ideas That Refused to Die"
-    }), /*#__PURE__*/_jsx("p", {
-      className: "sub",
-      children: "Eight Ideas, One Pattern Map — rebuilt with AI agents, working models, and honest numbers."
-    }), /*#__PURE__*/_jsx("div", {
-      className: "editions",
-      children: EDITIONS.map(ed => /*#__PURE__*/_jsx(EditionCard, {
-        ed: ed
-      }, ed.id))
-    }), /*#__PURE__*/_jsxs("p", {
-      children: ["GasPath, the Appliance Passport, Care, Clean Energy, Claim Processing, Circuit Breaker, Visual Shipper, and the ProLiant Analyzer — plus, in Edition 2.0, a new capstone, ", /*#__PURE__*/_jsx("em", {
-        children: "Anatomy of an Outage"
-      }), ", scoring all eight patterns against a real production incident."]
-    }), /*#__PURE__*/_jsx("div", {
-      className: "buy",
-      children: /*#__PURE__*/_jsx("a", {
-        className: "gold",
-        href: "https://www.amazon.com/author/booksbybala",
-        children: "Amazon author page"
-      })
-    })]
-  });
+  return /*#__PURE__*/React.createElement("section", {
+    className: "book"
+  }, /*#__PURE__*/React.createElement("h2", null, "Ideas That Refused to Die"), /*#__PURE__*/React.createElement("p", {
+    className: "sub"
+  }, "Eight Ideas, One Pattern Map — rebuilt with AI agents, working models, and honest numbers."), /*#__PURE__*/React.createElement("div", {
+    className: "editions"
+  }, EDITIONS.map(ed => /*#__PURE__*/React.createElement(EditionCard, {
+    key: ed.id,
+    ed: ed
+  }))), /*#__PURE__*/React.createElement("p", null, "GasPath, the Appliance Passport, Care, Clean Energy, Claim Processing, Circuit Breaker, Visual Shipper, and the ProLiant Analyzer — plus, in Edition 2.0, a new capstone, ", /*#__PURE__*/React.createElement("em", null, "Anatomy of an Outage"), ", scoring all eight patterns against a real production incident."), /*#__PURE__*/React.createElement("div", {
+    className: "buy"
+  }, /*#__PURE__*/React.createElement("a", {
+    className: "gold",
+    href: "https://www.amazon.com/author/booksbybala"
+  }, "Amazon author page")));
 }
 function LinkCard({
   item
 }) {
-  return /*#__PURE__*/_jsxs("a", {
+  return /*#__PURE__*/React.createElement("a", {
     href: item.href,
-    className: item.cls,
-    children: [/*#__PURE__*/_jsx("span", {
-      className: "ic",
-      children: /*#__PURE__*/_jsx(Icon, {
-        name: item.icon
-      })
-    }), /*#__PURE__*/_jsxs("span", {
-      className: "tx",
-      children: [/*#__PURE__*/_jsx("span", {
-        className: "t",
-        children: item.title
-      }), /*#__PURE__*/_jsx("span", {
-        className: "d",
-        children: item.desc
-      })]
-    })]
-  });
+    className: item.cls
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "ic"
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: item.icon
+  })), /*#__PURE__*/React.createElement("span", {
+    className: "tx"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "t"
+  }, item.title), /*#__PURE__*/React.createElement("span", {
+    className: "d"
+  }, item.desc)));
 }
 function LinkSection({
   title,
   items
 }) {
-  return /*#__PURE__*/_jsxs(React.Fragment, {
-    children: [/*#__PURE__*/_jsx("h3", {
-      children: title
-    }), /*#__PURE__*/_jsx("div", {
-      className: "links",
-      children: items.map(item => /*#__PURE__*/_jsx(LinkCard, {
-        item: item
-      }, item.title))
-    })]
-  });
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h3", null, title), /*#__PURE__*/React.createElement("div", {
+    className: "links"
+  }, items.map(item => /*#__PURE__*/React.createElement(LinkCard, {
+    key: item.title,
+    item: item
+  }))));
 }
 function Footer() {
-  return /*#__PURE__*/_jsxs("footer", {
-    children: ["Bentonville, Arkansas", /*#__PURE__*/_jsx("br", {}), "© 2026 Bala Natarajan"]
-  });
+  return /*#__PURE__*/React.createElement("footer", null, "Bentonville, Arkansas", /*#__PURE__*/React.createElement("br", null), "© 2026 Bala Natarajan");
 }
 function App() {
-  return /*#__PURE__*/_jsxs("div", {
-    className: "wrap",
-    children: [/*#__PURE__*/_jsx(Header, {}), /*#__PURE__*/_jsx(BookPanel, {}), /*#__PURE__*/_jsx(LinkSection, {
-      title: "Watch",
-      items: WATCH
-    }), /*#__PURE__*/_jsx(LinkSection, {
-      title: "Connect",
-      items: CONNECT
-    }), /*#__PURE__*/_jsx(Footer, {})]
-  });
+  return /*#__PURE__*/React.createElement("div", {
+    className: "wrap"
+  }, /*#__PURE__*/React.createElement(Header, null), /*#__PURE__*/React.createElement(BookPanel, null), /*#__PURE__*/React.createElement(LinkSection, {
+    title: "Watch",
+    items: WATCH
+  }), /*#__PURE__*/React.createElement(LinkSection, {
+    title: "Connect",
+    items: CONNECT
+  }), /*#__PURE__*/React.createElement(Footer, null));
 }
-createRoot(document.getElementById('root')).render(/*#__PURE__*/_jsx(App, {}));
+createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));
 </script>
 </body>
 </html>
