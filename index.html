@@ -11,6 +11,18 @@
 <meta property="og:description" content="Eight ideas, one pattern map — rebuilt with AI agents, working models, and honest numbers. Edition 2.0 arrives February 12, 2027.">
 <meta property="og:image" content="https://pbnsoft.github.io/cover-v2.jpg">
 <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="favicon-64.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Person","name":"Balasubramanian Natarajan","alternateName":"Bala Natarajan","jobTitle":"Senior Technical Architect","url":"https://pbnsoft.github.io/","image":"https://pbnsoft.github.io/photo.jpg","address":{"@type":"PostalAddress","addressLocality":"Bentonville","addressRegion":"AR","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/bala-natarajan-70098650","https://github.com/pbnsoft","https://www.amazon.com/author/booksbybala"]},
+    {"@type":"Book","name":"Ideas That Refused to Die","author":{"@type":"Person","name":"Balasubramanian Natarajan"},"url":"https://pbnsoft.github.io/","image":"https://pbnsoft.github.io/cover.jpg","isbn":"9798166529510","inLanguage":"en","workExample":[
+      {"@type":"Book","bookFormat":"https://schema.org/Paperback","isbn":"9798166529510","url":"https://www.amazon.com/dp/B0HS157RMY"},
+      {"@type":"Book","bookFormat":"https://schema.org/EBook","url":"https://www.amazon.com/dp/B0HPX524ZH"},
+      {"@type":"Book","name":"Ideas That Refused to Die Edition 2.0","bookFormat":"https://schema.org/Paperback","isbn":"9798147986707","url":"https://www.amazon.com/dp/B0HTKRPLG8","datePublished":"2027-02-12"}
+    ]}
+  ]}
+  </script>
 <meta name="twitter:title" content="Bala Natarajan — Ideas That Refused to Die">
 <meta name="twitter:description" content="Eight ideas, one pattern map — rebuilt with AI agents, working models, and honest numbers. Edition 2.0 arrives February 12, 2027.">
 <meta name="twitter:image" content="https://pbnsoft.github.io/cover-v2.jpg">
@@ -703,7 +715,14 @@ function WatchSection() {
 }
 
 function Footer() {
-  return /*#__PURE__*/React.createElement("footer", null, "Senior Technical Architect · Patented Inventor · Author — Bentonville, Arkansas", /*#__PURE__*/React.createElement("br", null), "© 2026 Bala Natarajan · ", /*#__PURE__*/React.createElement("em", null, "Ideas That Refused to Die"), " — Edition 2.0 arrives February 12, 2027");
+  return /*#__PURE__*/React.createElement("footer", null, "Senior Technical Architect · Patented Inventor · Author — Bentonville, Arkansas", /*#__PURE__*/React.createElement("br", null), "© 2026 Bala Natarajan · ", /*#__PURE__*/React.createElement("em", null, "Ideas That Refused to Die"), " — Edition 2.0 arrives February 12, 2027", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("img", {
+    src: "https://visitor-badge.laobi.icu/badge?page_id=pbnsoft.pbnsoft",
+    alt: "Visitor count",
+    style: {
+      marginTop: 8,
+      height: 20
+    }
+  }));
 }
 const IDEAS = [{
   name: 'GasPath',
@@ -881,7 +900,16 @@ function AboutSection() {
     className: "tags"
   }, TAGS.map(t => React.createElement("span", {
     key: t
-  }, t))));
+  }, t))), React.createElement("p", {
+    style: {
+      textAlign: 'center',
+      marginTop: 14
+    }
+  }, React.createElement("a", {
+    href: "onesheet.pdf",
+    target: "_blank",
+    rel: "noopener"
+  }, "Download the one-page author sheet (PDF)")));
 }
 
 const ARTICLES = [{
