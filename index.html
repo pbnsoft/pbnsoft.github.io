@@ -42,6 +42,12 @@
   nav.navi .brand { color:#fff; font-weight:700; font-size:1rem; letter-spacing:.02em; margin-right:auto; }
   nav.navi a { color:#dbe6f2; text-decoration:none; font-size:.92rem; }
   nav.navi a:hover { color:var(--gold); }
+  nav.navi .menu { position:relative; }
+  nav.navi .drop { display:none; position:absolute; top:100%; left:0; background:#fff; border-radius:10px; box-shadow:0 10px 26px rgba(11,42,74,.28); padding:7px; min-width:230px; }
+  nav.navi .menu:hover .drop, nav.navi .menu:focus-within .drop { display:block; }
+  nav.navi .drop a { display:block; color:var(--ink); padding:8px 11px; border-radius:7px; font-size:.9rem; }
+  nav.navi .drop a:hover { background:#eef3f9; color:var(--navy); }
+  nav.navi .drop a small { display:block; color:var(--muted); font-size:.76rem; margin-top:1px; }
   html { scroll-behavior:smooth; }
   section, h3 { scroll-margin-top:64px; }
   footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:34px; line-height:1.7; }
@@ -228,6 +234,52 @@ function Icon({
 }
 
 /* ---------- components ---------- */
+const NAV_MENUS = [{
+  label: 'Book',
+  href: '#book',
+  items: [{
+    label: 'Ideas That Refused to Die — Edition 1.0',
+    sub: 'Available now',
+    href: '#book'
+  }, {
+    label: 'Ideas That Refused to Die — Edition 2.0',
+    sub: 'Releasing February 2027',
+    href: '#book'
+  }]
+}, {
+  label: 'Watch',
+  href: '#watch',
+  items: [{
+    label: 'Edition 1.0 playlist',
+    sub: 'Eight films, one per idea',
+    href: 'https://www.youtube.com/playlist?list=PLeU86kNdEq7o'
+  }, {
+    label: 'Edition 2.0 playlist',
+    sub: 'Nine films, one pattern map — Feb 2027',
+    href: 'https://www.youtube.com/playlist?list=PLCYVFuEIvJ4g'
+  }]
+}, {
+  label: 'Connect',
+  href: '#connect',
+  items: [{
+    label: 'GitHub — Edition 1.0 POCs',
+    sub: 'Eight proof-of-concept repos',
+    href: 'https://github.com/pbnsoft/ideas-that-refused-to-die-1.0'
+  }, {
+    label: 'GitHub — Edition 2.0 POCs',
+    sub: 'Nine full builds — opens Feb 2027',
+    href: 'https://github.com/pbnsoft/ideas-that-refused-to-die-2.0'
+  }, {
+    label: 'LinkedIn',
+    sub: 'Career, articles, Saturday film series',
+    href: 'https://www.linkedin.com/in/bala-natarajan-70098650'
+  }, {
+    label: 'US Patent 10,984,184 B2',
+    sub: 'Granted April 20, 2021',
+    href: 'https://patents.google.com/patent/US10984184B2'
+  }]
+}];
+
 function Navigator() {
   return React.createElement("nav", {
     className: "navi"
@@ -235,13 +287,19 @@ function Navigator() {
     className: "bar"
   }, React.createElement("span", {
     className: "brand"
-  }, "Bala Natarajan"), React.createElement("a", {
-    href: "#book"
-  }, "Book"), React.createElement("a", {
-    href: "#watch"
-  }, "Watch"), React.createElement("a", {
-    href: "#connect"
-  }, "Connect")));
+  }, "Bala Natarajan"), NAV_MENUS.map(m => React.createElement("span", {
+    className: "menu",
+    key: m.label
+  }, React.createElement("a", {
+    href: m.href
+  }, m.label, " \u25BE"), React.createElement("span", {
+    className: "drop"
+  }, m.items.map(it => React.createElement("a", {
+    key: it.label,
+    href: it.href,
+    target: it.href.startsWith('http') ? '_blank' : undefined,
+    rel: "noopener"
+  }, it.label, React.createElement("small", null, it.sub))))))));
 }
 
 function Header() {
