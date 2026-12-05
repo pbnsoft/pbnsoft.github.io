@@ -16,6 +16,9 @@
   .rule { width:64px; height:3px; background:var(--gold); margin:22px auto; border-radius:2px; }
   .book { display:flex; gap:22px; background:var(--card); border:1px solid #e4ddcb; border-radius:14px; padding:22px; box-shadow:0 2px 14px rgba(11,42,74,.07); }
   .book img { width:150px; height:auto; align-self:flex-start; border-radius:6px; flex:none; box-shadow:0 4px 16px rgba(0,0,0,.18); }
+  .covers { display:flex; gap:14px; flex:none; align-self:flex-start; }
+  .covers figure { margin:0; text-align:center; }
+  .covers figcaption { margin-top:8px; font-size:.82rem; font-weight:600; color:var(--navy); letter-spacing:.02em; }
   .book h2 { margin:2px 0 6px; font-size:1.3rem; color:var(--navy); }
   .book .sub { font-style:italic; color:var(--muted); margin:0 0 10px; font-size:.95rem; line-height:1.45; }
   .book p { margin:0 0 14px; line-height:1.55; font-size:.98rem; }
@@ -49,7 +52,10 @@
   </header>
 
   <section class="book">
-    <img src="cover-v2.jpg" alt="Cover of Ideas That Refused to Die, Edition 2.0">
+    <div class="covers">
+      <figure><img src="cover.jpg" alt="Cover of Ideas That Refused to Die, Edition 1.0"><figcaption>Edition 1.0</figcaption></figure>
+      <figure><img src="cover-v2.jpg" alt="Cover of Ideas That Refused to Die, Edition 2.0"><figcaption>Edition 2.0</figcaption></figure>
+    </div>
     <div>
       <h2>Ideas That Refused to Die — Edition 2.0</h2>
       <p class="sub">Eight Ideas, One Pattern Map — rebuilt with AI agents, working models, and honest numbers.</p>
