@@ -51,6 +51,7 @@
   .chips::-webkit-scrollbar-track, .links::-webkit-scrollbar-track { background:transparent; }
   .chips a { flex:0 0 252px; scroll-snap-align:start; display:block; background:var(--card); border:1px solid var(--card-border); border-left:5px solid var(--c,#888); border-radius:12px; padding:13px 15px; text-decoration:none; color:var(--ink); box-shadow:0 1px 6px rgba(11,42,74,.05); }
   .chips a:hover { border-color:var(--gold); }
+  .chips .ideaimg { width:100%; height:118px; object-fit:cover; border-radius:8px; display:block; margin-bottom:9px; }
   .chips .t { font-weight:700; display:block; font-size:.97rem; }
   .chips .d { color:var(--muted); font-size:.85rem; line-height:1.4; display:block; margin-top:2px; }
   .chips .go { color:var(--head); font-size:.8rem; display:block; margin-top:6px; }
@@ -623,41 +624,49 @@ function Footer() {
 }
 const IDEAS = [{
   name: 'GasPath',
+  img: 'idea-gaspath.jpg',
   color: '#0b6bc7',
   hook: 'Reserve corridors and pipelines that route crude oil and refined products around closed sea lanes',
   demo: 'https://is.gd/pbngaspath'
 }, {
   name: 'Appliance Passport',
+  img: 'idea-appliance.jpg',
   color: '#ea580c',
   hook: 'A passport and a VIN-style ID number for every appliance — its history travels with it',
   demo: 'https://is.gd/pbnappliance2'
 }, {
   name: 'Care',
+  img: 'idea-care.jpg',
   color: '#be185d',
   hook: 'A customer-care assistant designed around what she will not do',
   demo: 'https://is.gd/pbncare'
 }, {
   name: 'Clean Energy',
+  img: 'idea-clean-energy.jpg',
   color: '#15803d',
   hook: 'Wind turbines on moving cars, tested honestly — the model says it loses, and the book prints that',
   demo: 'https://is.gd/pbnenergy'
 }, {
   name: 'Claim Processing',
+  img: 'idea-claims.jpg',
   color: '#7c3aed',
   hook: 'A validation gate that catches bad claims before they enter the system',
   demo: 'https://is.gd/pbnclaims'
 }, {
   name: 'Circuit Breaker',
+  img: 'idea-circuit-breaker.jpg',
   color: '#ca8a04',
   hook: 'Trip switches that stop one failing service from cascading through everything',
   demo: 'https://is.gd/pbnbreaker'
 }, {
   name: 'Visual Shipper',
+  img: 'idea-shipper.jpg',
   color: '#7c4a21',
   hook: 'Computer vision that checks what is actually in the box before it ships',
   demo: 'https://is.gd/pbnshipper'
 }, {
   name: 'ProLiant Analyzer',
+  img: 'idea-proliant.jpg',
   color: '#4338ca',
   hook: 'Finding the failure hiding in server support data before the outage',
   demo: 'https://is.gd/pbnproliant'
@@ -695,7 +704,12 @@ function InsideSection() {
     style: {
       '--c': i.color
     }
-  }, React.createElement("span", {
+  }, React.createElement("img", {
+    className: "ideaimg",
+    src: i.img,
+    alt: i.name,
+    loading: "lazy"
+  }), React.createElement("span", {
     className: "t"
   }, i.name), React.createElement("span", {
     className: "d"
