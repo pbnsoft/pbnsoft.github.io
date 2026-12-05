@@ -64,6 +64,8 @@
   .chips .t { font-weight:700; display:block; font-size:.97rem; }
   .chips .d { color:var(--muted); font-size:.85rem; line-height:1.4; display:block; margin-top:2px; }
   .chips .go { color:var(--head); font-size:.8rem; display:block; margin-top:6px; }
+  .chips .live { display:inline-flex; align-items:center; gap:6px; font-size:.72rem; font-weight:700; letter-spacing:.05em; color:#2f9e5f; text-transform:uppercase; margin-bottom:7px; }
+  .chips .live::before { content:""; width:8px; height:8px; border-radius:50%; background:#2f9e5f; box-shadow:0 0 0 3px rgba(47,158,95,.18); }
   blockquote.review { margin:0; background:var(--card); border:1px solid var(--card-border); border-left:5px solid var(--gold); border-radius:12px; padding:16px 18px; font-size:1rem; line-height:1.6; }
   blockquote.review footer { text-align:left; margin-top:10px; font-size:.85rem; }
   blockquote.review a { color:var(--head); }
@@ -911,6 +913,83 @@ function InquiryLine() {
   }, "reach me on LinkedIn"), ".");
 }
 
+const MODELS = [{
+  name: 'GasPath Simulator',
+  img: 'idea-gaspath.jpg',
+  color: '#0b6bc7',
+  hook: 'Close a sea lane and watch reserve corridors route crude and refined products around it',
+  demo: 'https://is.gd/pbngaspath'
+}, {
+  name: 'Appliance Passport',
+  img: 'idea-appliance.jpg',
+  color: '#ea580c',
+  hook: 'Register an appliance, issue its AIN, and trace its service history end to end',
+  demo: 'https://is.gd/pbnappliance2'
+}, {
+  name: 'Care Assistant',
+  img: 'idea-care.jpg',
+  color: '#be185d',
+  hook: 'Chat with Care live — including the moments she stops and hands over to a human',
+  demo: 'https://is.gd/pbncare'
+}, {
+  name: 'Clean Energy Model',
+  img: 'idea-clean-energy.jpg',
+  color: '#15803d',
+  hook: 'Run the turbine numbers yourself — harvested power vs added drag, live',
+  demo: 'https://is.gd/pbnenergy'
+}, {
+  name: 'Claims Validation Gate',
+  img: 'idea-claims.jpg',
+  color: '#7c3aed',
+  hook: 'Push claims through the validation rules and watch the bad ones get caught',
+  demo: 'https://is.gd/pbnclaims'
+}, {
+  name: 'Circuit Breaker',
+  img: 'idea-circuit-breaker.jpg',
+  color: '#ca8a04',
+  hook: 'Fail a service and watch the breaker trip before the failure cascades',
+  demo: 'https://is.gd/pbnbreaker'
+}, {
+  name: 'Visual Shipper',
+  img: 'idea-shipper.jpg',
+  color: '#7c4a21',
+  hook: 'Check a shipment visually before it leaves — see what the camera catches',
+  demo: 'https://is.gd/pbnshipper'
+}, {
+  name: 'ProLiant Analyzer',
+  img: 'idea-proliant.jpg',
+  color: '#4338ca',
+  hook: 'Feed it server support data and watch it surface the failure early',
+  demo: 'https://is.gd/pbnproliant'
+}];
+
+function ModelsSection() {
+  return React.createElement(React.Fragment, null, React.createElement("h3", null, "Running models — Edition 1.0, live now"), React.createElement("div", {
+    className: "chips"
+  }, MODELS.map(i => React.createElement("a", {
+    key: i.name,
+    href: i.demo,
+    target: "_blank",
+    rel: "noopener",
+    style: {
+      '--c': i.color
+    }
+  }, React.createElement("img", {
+    className: "ideaimg",
+    src: i.img,
+    alt: i.name,
+    loading: "lazy"
+  }), React.createElement("span", {
+    className: "live"
+  }, "Live · Edition 1.0"), React.createElement("span", {
+    className: "t"
+  }, i.name), React.createElement("span", {
+    className: "d"
+  }, i.hook), React.createElement("span", {
+    className: "go"
+  }, "Run the model \u2192")))));
+}
+
 function App() {
   const [only, setOnly] = React.useState(() => location.hash === '#book-1' ? '1.0' : location.hash === '#book-2' ? '2.0' : null);
   React.useEffect(() => {
@@ -922,7 +1001,7 @@ function App() {
     className: "wrap"
   }, /*#__PURE__*/React.createElement(Header, null), /*#__PURE__*/React.createElement(BookPanel, {
     only: only
-  }), /*#__PURE__*/React.createElement(AboutSection, null), /*#__PURE__*/React.createElement(InsideSection, null), /*#__PURE__*/React.createElement(WatchSection, null), /*#__PURE__*/React.createElement(ReviewsSection, null), /*#__PURE__*/React.createElement(LinkSection, {
+  }), /*#__PURE__*/React.createElement(AboutSection, null), /*#__PURE__*/React.createElement(InsideSection, null), /*#__PURE__*/React.createElement(ModelsSection, null), /*#__PURE__*/React.createElement(WatchSection, null), /*#__PURE__*/React.createElement(ReviewsSection, null), /*#__PURE__*/React.createElement(LinkSection, {
     id: "articles",
     title: "Articles",
     items: ARTICLES
