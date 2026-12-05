@@ -31,6 +31,8 @@
   .buy a { background:#1f4e79; color:#fff; text-decoration:none; padding:9px 16px; border-radius:999px; font-size:.9rem; display:inline-flex; align-items:center; gap:7px; }
   .buy a.gold { background:var(--gold); color:#221c05; }
   h3 { color:#f0d47a; font-size:1.05rem; letter-spacing:.04em; text-transform:uppercase; margin:28px 0 10px; }
+  .player { position:relative; padding-top:56.25%; border-radius:12px; overflow:hidden; margin:0 0 14px; box-shadow:0 6px 22px rgba(0,0,0,.35); background:#000; }
+  .player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
   .links { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .links a { display:flex; gap:14px; align-items:center; background:#12283f; border:1px solid #23405e; border-radius:12px; padding:14px 16px; text-decoration:none; color:var(--ink); box-shadow:0 1px 6px rgba(11,42,74,.05); }
   .links a:hover { border-color:var(--gold); }
@@ -424,6 +426,25 @@ function LinkSection({
     item: item
   }))));
 }
+function WatchSection() {
+  return React.createElement(React.Fragment, null, React.createElement("h3", {
+    id: "watch"
+  }, "Watch"), React.createElement("div", {
+    className: "player"
+  }, React.createElement("iframe", {
+    src: "https://www.youtube.com/embed/videoseries?list=PLeU86kNdEq7o",
+    title: "Ideas That Refused to Die — Edition 1.0 films",
+    loading: "lazy",
+    allow: "accelerometer; autoplay; encrypted-media; picture-in-picture",
+    allowFullScreen: true
+  })), React.createElement("div", {
+    className: "links"
+  }, WATCH.map(item => React.createElement(LinkCard, {
+    key: item.title,
+    item: item
+  }))));
+}
+
 function Footer() {
   return /*#__PURE__*/React.createElement("footer", null, "Bentonville, Arkansas", /*#__PURE__*/React.createElement("br", null), "© 2026 Bala Natarajan");
 }
@@ -438,11 +459,7 @@ function App() {
     className: "wrap"
   }, /*#__PURE__*/React.createElement(Header, null), /*#__PURE__*/React.createElement(BookPanel, {
     only: only
-  }), /*#__PURE__*/React.createElement(LinkSection, {
-    id: "watch",
-    title: "Watch",
-    items: WATCH
-  }), /*#__PURE__*/React.createElement(LinkSection, {
+  }), /*#__PURE__*/React.createElement(WatchSection, null), /*#__PURE__*/React.createElement(LinkSection, {
     id: "connect",
     title: "Connect",
     items: CONNECT
