@@ -74,7 +74,8 @@
   .links .d { color:var(--muted); font-size:.85rem; line-height:1.4; display:block; margin-top:2px; }
   nav.navi { position:sticky; top:0; z-index:10; background:rgba(11,42,74,.72); -webkit-backdrop-filter:blur(9px); backdrop-filter:blur(9px); box-shadow:0 2px 10px rgba(11,42,74,.14); }
   nav.navi .bar { max-width:820px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:22px; }
-  nav.navi .brand { color:#fff; font-weight:700; font-size:1rem; letter-spacing:.02em; margin-right:auto; }
+  nav.navi .brand { margin-right:auto; display:inline-flex; align-items:center; }
+  nav.navi .brand img { width:36px; height:36px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); display:block; }
   nav.navi a { color:#dbe6f2; text-decoration:none; font-size:.92rem; }
   nav.navi a:hover { color:var(--gold); }
   nav.navi .menu { position:relative; }
@@ -97,7 +98,7 @@
   nav.navi .menu:last-child .drop { left:auto; right:0; }
   nav.navi .menu:last-child .fly { left:auto; right:100%; }
   @media (max-width:560px) { nav.navi .drop .fly { position:static; box-shadow:none; border:none; min-width:0; padding:2px 0 2px 14px; background:transparent; } }
-  @media (max-width:560px) { nav.navi .bar { gap:13px; padding:11px 14px; } nav.navi .brand { font-size:.92rem; } nav.navi a { font-size:.86rem; } nav.navi .drop { min-width:200px; } }
+  @media (max-width:560px) { nav.navi .bar { gap:13px; padding:11px 14px; } nav.navi a { font-size:.86rem; } nav.navi .drop { min-width:200px; } }
   html { scroll-behavior:smooth; }
   section, h3, .ed { scroll-margin-top:64px; }
   footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:34px; line-height:1.7; }
@@ -460,9 +461,15 @@ function Navigator() {
     className: "navi"
   }, React.createElement("div", {
     className: "bar"
-  }, React.createElement("span", {
-    className: "brand"
-  }, "Bala Natarajan"), NAV_MENUS.map(m => React.createElement("span", {
+  }, React.createElement("a", {
+    className: "brand",
+    href: "https://pbnsoft.github.io/",
+    title: "Home",
+    'aria-label': "Home"
+  }, React.createElement("img", {
+    src: "photo.jpg",
+    alt: "Bala Natarajan — home"
+  })), NAV_MENUS.map(m => React.createElement("span", {
     className: "menu",
     key: m.label
   }, React.createElement("a", {
