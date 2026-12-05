@@ -58,6 +58,9 @@
   blockquote.review { margin:0; background:var(--card); border:1px solid var(--card-border); border-left:5px solid var(--gold); border-radius:12px; padding:16px 18px; font-size:1rem; line-height:1.6; }
   blockquote.review footer { text-align:left; margin-top:10px; font-size:.85rem; }
   blockquote.review a { color:var(--head); }
+  .links a.hasimg { flex-direction:column; align-items:stretch; gap:9px; }
+  .cardimg { width:100%; height:118px; object-fit:cover; border-radius:8px; display:block; }
+  .cardimg.contain { object-fit:contain; background:#0a1826; }
   .sharebar { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:30px; }
   .sharebar a, .sharebar button { background:var(--btn); color:#fff; border:none; text-decoration:none; padding:9px 16px; border-radius:999px; font-size:.88rem; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:7px; }
   .player { position:relative; padding-top:56.25%; border-radius:12px; overflow:hidden; margin:0 0 14px; box-shadow:0 6px 22px rgba(0,0,0,.35); background:#000; }
@@ -178,30 +181,37 @@ const CONNECT = [{
   cls: 'c3',
   href: 'https://www.linkedin.com/in/bala-natarajan-70098650',
   title: 'LinkedIn',
+  img: 'photo.jpg',
   desc: 'Career, articles, and the Saturday chapter-film series',
   icon: 'linkedin'
 }, {
   cls: 'c4',
   href: 'https://github.com/pbnsoft',
   title: 'GitHub — pbnsoft',
+  img: 'idea-dev.jpg',
   desc: 'The code behind the books: working models for every chapter',
   icon: 'github'
 }, {
   cls: 'c5',
   href: 'https://github.com/pbnsoft/ideas-that-refused-to-die-1.0',
   title: 'Book code — Edition 1.0',
+  img: 'cover.jpg',
+  fit: 'contain',
   desc: 'The eight chapter proof-of-concept projects, in one place',
   icon: 'code'
 }, {
   cls: 'c5',
   href: 'https://github.com/pbnsoft/ideas-that-refused-to-die-2.0',
   title: 'Book code — Edition 2.0',
+  img: 'cover-v2.jpg',
+  fit: 'contain',
   desc: 'The nine chapter proof-of-concept projects of Edition 2.0 — opens at the February 2027 release',
   icon: 'code'
 }, {
   cls: 'c6',
   href: 'https://patents.google.com/patent/US10984184B2',
   title: 'US Patent 10,984,184 B2',
+  img: 'patent-seal.jpg',
   desc: 'Granted April 20, 2021 — read it on Google Patents',
   icon: 'patent'
 }];
@@ -573,8 +583,13 @@ function LinkCard({
 }) {
   return /*#__PURE__*/React.createElement("a", {
     href: item.href,
-    className: item.cls
-  }, /*#__PURE__*/React.createElement("span", {
+    className: item.cls + (item.img ? " hasimg" : "")
+  }, item.img ? /*#__PURE__*/React.createElement("img", {
+    className: "cardimg" + (item.fit === 'contain' ? " contain" : ""),
+    src: item.img,
+    alt: item.title,
+    loading: "lazy"
+  }) : /*#__PURE__*/React.createElement("span", {
     className: "ic"
   }, /*#__PURE__*/React.createElement(Icon, {
     name: item.icon
