@@ -65,10 +65,11 @@
   .tabs .tab:hover { color:var(--ink); }
   .tabs .tab.on { color:var(--head); border-bottom-color:var(--gold); }
   [id] { scroll-margin-top:88px; }
-  .stats { display:flex; flex-wrap:wrap; justify-content:center; gap:14px 34px; margin:20px 0 4px; }
-  .stats .st { text-align:center; }
-  .stats .n { display:block; font-size:1.55rem; font-weight:700; color:var(--head); }
-  .stats .l { display:block; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; margin-top:2px; }
+  .stats { text-align:center; margin:14px auto 2px; max-width:860px; line-height:1.9; font-size:.92rem; }
+  .stats .st { display:inline; }
+  .stats .st + .st::before { content:"\u00B7"; margin:0 10px; color:var(--muted); }
+  .stats .n { font-size:1.06rem; font-weight:700; color:var(--head); margin-right:5px; }
+  .stats .l { color:var(--muted); }
   .about p { max-width:720px; margin:0 auto 12px; line-height:1.65; color:var(--ink); }
   .tags { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px; }
   .inquiry { text-align:center; margin-top:30px; color:var(--muted); font-size:.95rem; }
