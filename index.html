@@ -65,11 +65,11 @@
   .tabs .tab:hover { color:var(--ink); }
   .tabs .tab.on { color:var(--head); border-bottom-color:var(--gold); }
   [id] { scroll-margin-top:88px; }
-  .stats { text-align:center; margin:14px auto 2px; max-width:860px; line-height:1.9; font-size:.92rem; }
-  .stats .st { display:inline; }
-  .stats .st + .st::before { content:"·"; margin:0 10px; color:var(--muted); }
-  .stats .n { font-size:1.06rem; font-weight:700; color:var(--head); margin-right:5px; }
-  .stats .l { color:var(--muted); }
+  .stats { display:grid; grid-template-columns:repeat(5,1fr); max-width:860px; margin:16px auto 2px; text-align:center; }
+  .stats .st { padding:0 4px; }
+  .stats .st + .st { border-left:1px solid var(--card-border); }
+  .stats .n { display:block; font-size:1.12rem; font-weight:700; color:var(--head); }
+  .stats .l { display:block; font-size:.6rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; line-height:1.45; margin-top:3px; }
   .about p { max-width:720px; margin:0 auto 12px; line-height:1.65; color:var(--ink); }
   .tags { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px; }
   .inquiry { text-align:center; margin-top:30px; color:var(--muted); font-size:.95rem; }
@@ -881,8 +881,8 @@ const STATS = [{
   n: '30',
   l: 'Years in enterprise software'
 }, {
-  n: 'US Patent',
-  l: '10,984,184 B2 \u00B7 granted'
+  n: 'Patent',
+  l: 'US 10,984,184 B2 \u00B7 granted'
 }, {
   n: '2',
   l: 'Book editions'
