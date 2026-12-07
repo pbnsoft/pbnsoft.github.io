@@ -64,6 +64,20 @@
   .tabs .tab { background:none; border:none; border-bottom:2px solid transparent; margin-bottom:-1px; color:var(--muted); font:inherit; font-size:.95rem; font-weight:600; padding:9px 13px; cursor:pointer; }
   .tabs .tab:hover { color:var(--ink); }
   .tabs .tab.on { color:var(--head); border-bottom-color:var(--gold); }
+  .edsel { display:inline-flex; border:1px solid var(--card-border); border-radius:999px; padding:3px; background:var(--card); gap:2px; margin:2px 0 14px; }
+  .edsel button { background:none; border:none; font:inherit; font-size:.88rem; font-weight:600; color:var(--muted); padding:6px 16px; border-radius:999px; cursor:pointer; }
+  .edsel button:hover { color:var(--ink); }
+  .edsel button.on { background:var(--gold); color:#221c05; }
+  .ednote { text-align:center; color:var(--head); font-weight:600; font-size:.98rem; margin:0 0 14px; line-height:1.5; }
+  .chips .card { flex:0 0 252px; scroll-snap-align:start; display:block; background:var(--card); border:1px solid var(--card-border); border-left:5px solid var(--c,#888); border-radius:12px; padding:13px 15px; color:var(--ink); box-shadow:0 1px 6px rgba(11,42,74,.05); }
+  .chips .soonb { display:inline-flex; align-items:center; gap:6px; font-size:.72rem; font-weight:700; letter-spacing:.05em; color:var(--gold); text-transform:uppercase; margin-bottom:7px; }
+  .chips .soonb::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 3px rgba(212,175,55,.18); }
+  .soonpanel { background:var(--card); border:1px solid var(--card-border); border-radius:14px; padding:22px; text-align:center; box-shadow:0 2px 14px rgba(11,42,74,.07); }
+  .soonpanel .big { font-size:1.05rem; line-height:1.6; margin:0 auto 14px; max-width:560px; }
+  .filmlist { list-style:none; margin:0 auto; padding:0; max-width:430px; text-align:left; }
+  .filmlist li { padding:7px 4px; border-bottom:1px solid var(--card-border); font-size:.95rem; }
+  .filmlist li:last-child { border-bottom:none; }
+  .filmlist .n { color:var(--gold); font-weight:700; margin-right:8px; }
   [id] { scroll-margin-top:88px; }
   .signup { max-width:560px; margin:16px auto 2px; text-align:center; }
   .signup .t { color:var(--muted); font-size:.9rem; margin-bottom:8px; }
@@ -149,7 +163,7 @@
   html { scroll-behavior:smooth; }
   section, h3, .ed { scroll-margin-top:64px; }
   footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:34px; line-height:1.7; }
-  @media (max-width:560px) { .buy { justify-content:center; } .links a, .chips a { flex-basis:78vw; } }
+  @media (max-width:560px) { .buy { justify-content:center; } .links a, .chips a, .chips .card { flex-basis:78vw; } }
 </style>
 <script>try { document.documentElement.dataset.theme = localStorage.getItem('pbn-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
 window.addEventListener('hashchange', function () {
@@ -743,9 +757,13 @@ function LinkSection({
   }))));
 }
 function WatchSection() {
+  const [ed, setEd] = React.useState('1.0');
   return React.createElement(React.Fragment, null, React.createElement("h3", {
     id: "watch"
-  }, "Watch"), React.createElement("div", {
+  }, "Watch"), React.createElement(EditionToggle, {
+    value: ed,
+    onChange: setEd
+  }), ed === '1.0' ? React.createElement(React.Fragment, null, React.createElement("div", {
     className: "player"
   }, React.createElement("iframe", {
     src: "https://www.youtube.com/embed/videoseries?list=PLeU86kNdEq7o",
@@ -758,7 +776,17 @@ function WatchSection() {
   }, WATCH.map(item => React.createElement(LinkCard, {
     key: item.title,
     item: item
-  }))));
+  })))) : React.createElement("div", {
+    className: "soonpanel"
+  }, React.createElement("p", {
+    className: "big"
+  }, "The Edition 2.0 films \u2014 nine chapter films plus the full-book movie \u2014 release on February 12, 2027."), React.createElement("ul", {
+    className: "filmlist"
+  }, FILMS2.map((t, idx) => React.createElement("li", {
+    key: t
+  }, React.createElement("span", {
+    className: "n"
+  }, idx + 1), t)))));
 }
 
 function Footer() {
@@ -1039,8 +1067,79 @@ const MODELS = [{
   demo: 'https://is.gd/pbnproliant'
 }];
 
+const MODELS2 = [{
+  name: 'GasPath',
+  img: 'idea-gaspath.jpg',
+  color: '#0b6bc7',
+  hook: 'The full Edition 2.0 corridor model — reserve hubs, the refined-product tranche, and the Simulate scenario panel'
+}, {
+  name: 'Appliance Passport',
+  img: 'idea-appliance.jpg',
+  color: '#ea580c',
+  hook: 'The passport on its data platform — hybrid storage, one store per kind of data, the AIN as the key in every one'
+}, {
+  name: 'Care',
+  img: 'idea-care.jpg',
+  color: '#be185d',
+  hook: 'Recommendations under strict consent rules — consent renewed every time, health data held only in the session, no promotion ever'
+}, {
+  name: 'Clean Energy',
+  img: 'idea-clean-energy.jpg',
+  color: '#15803d',
+  hook: 'The physics model rebuilt for Edition 2.0 — the honest verdict stands: harvested power still loses to added drag'
+}, {
+  name: 'Claim Processing',
+  img: 'idea-claims.jpg',
+  color: '#7c3aed',
+  hook: 'The validation rules running as a working service — the full R1\u2013R10 catalogue over every claim'
+}, {
+  name: 'Circuit Breaker',
+  img: 'idea-circuit-breaker.jpg',
+  color: '#ca8a04',
+  hook: 'Breakers, bulkheads, and fallbacks as a runnable model — fail a dependency and watch the cascade stop'
+}, {
+  name: 'Visual Shipper',
+  img: 'idea-shipper.jpg',
+  color: '#7c4a21',
+  hook: 'Label and rate self-verification, the carrier-change calendar, and warm-fallback drills'
+}, {
+  name: 'ProLiant Analyzer',
+  img: 'idea-proliant.jpg',
+  color: '#4338ca',
+  hook: 'Fleet-health scoring over server telemetry — the whole fleet on one page, worst first'
+}, {
+  name: 'Capstone: Anatomy of an Outage',
+  img: 'idea-dev.jpg',
+  color: '#0f766e',
+  hook: 'New in Edition 2.0 — all eight patterns scored against the November 12, 2026 Exchange Online outage'
+}];
+const FILMS2 = ['Chapter 1 \u2014 GasPath', 'Chapter 2 \u2014 Appliance Passport', 'Chapter 3 \u2014 Care', 'Chapter 4 \u2014 Clean Energy', 'Chapter 5 \u2014 Claim Processing', 'Chapter 6 \u2014 Circuit Breaker', 'Chapter 7 \u2014 Visual Shipper', 'Chapter 8 \u2014 ProLiant Analyzer', 'Chapter 9 \u2014 Capstone: Anatomy of an Outage', 'The full-book movie \u2014 Ideas That Refused to Die, Edition 2.0'];
+
+function EditionToggle({
+  value,
+  onChange
+}) {
+  return React.createElement("div", {
+    className: "edsel",
+    role: "group",
+    "aria-label": "Choose edition"
+  }, React.createElement("button", {
+    className: value === '1.0' ? 'on' : '',
+    "aria-pressed": value === '1.0',
+    onClick: () => onChange('1.0')
+  }, "Edition 1.0"), React.createElement("button", {
+    className: value === '2.0' ? 'on' : '',
+    "aria-pressed": value === '2.0',
+    onClick: () => onChange('2.0')
+  }, "Edition 2.0"));
+}
+
 function ModelsSection() {
-  return React.createElement(React.Fragment, null, React.createElement("h3", null, "Running models — Edition 1.0, live now"), React.createElement("div", {
+  const [ed, setEd] = React.useState('1.0');
+  return React.createElement(React.Fragment, null, React.createElement("h3", null, "Running models"), React.createElement(EditionToggle, {
+    value: ed,
+    onChange: setEd
+  }), ed === '1.0' ? React.createElement("div", {
     className: "chips"
   }, MODELS.map(i => React.createElement("a", {
     key: i.name,
@@ -1063,7 +1162,28 @@ function ModelsSection() {
     className: "d"
   }, i.hook), React.createElement("span", {
     className: "go"
-  }, "Run the model \u2192")))));
+  }, "Run the model \u2192")))) : React.createElement(React.Fragment, null, React.createElement("p", {
+    className: "ednote"
+  }, "Edition 2.0 running models open at the release \u2014 February 12, 2027."), React.createElement("div", {
+    className: "chips"
+  }, MODELS2.map(i => React.createElement("span", {
+    key: i.name,
+    className: "card",
+    style: {
+      '--c': i.color
+    }
+  }, React.createElement("img", {
+    className: "ideaimg",
+    src: i.img,
+    alt: i.name,
+    loading: "lazy"
+  }), React.createElement("span", {
+    className: "soonb"
+  }, "Opens Feb 12, 2027"), React.createElement("span", {
+    className: "t"
+  }, i.name), React.createElement("span", {
+    className: "d"
+  }, i.hook))))));
 }
 
 const TAB_OF_HASH = {
