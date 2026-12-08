@@ -123,6 +123,8 @@
   .poll .bar i { display:block; height:100%; background:var(--gold); border-radius:4px; }
   .poll .total { color:var(--muted); font-size:.92rem; margin:4px 0 2px; }
   .poll .note { color:var(--muted); font-size:.8rem; margin:8px 0 0; }
+  .poll .peeklink { background:none; border:none; padding:0; margin:0; color:var(--muted); font:inherit; font-size:.8rem; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+  .poll .peeklink:hover { color:var(--gold); }
   .ticker { overflow:hidden; background:var(--ic-bg); border:1px solid var(--card-border); border-radius:10px; height:40px; display:flex; align-items:center; margin:4px 0 16px; max-width:100%; }
   .ticker .tk-track { display:flex; align-items:center; width:max-content; white-space:nowrap; animation:tickmove 90s linear infinite; }
   .ticker:hover .tk-track, .ticker:active .tk-track, .ticker:focus-within .tk-track { animation-play-state:paused; }
@@ -976,6 +978,7 @@ function PollSection() {
   const [counts, setCounts] = React.useState(null);
   const [failed, setFailed] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
+  const [peek, setPeek] = React.useState(false);
   const loadCounts = React.useCallback(() => {
     if (typeof fetch !== 'function') {
       setFailed(true);
@@ -990,8 +993,8 @@ function PollSection() {
     }).catch(() => setFailed(true));
   }, []);
   React.useEffect(() => {
-    if (pick) loadCounts();
-  }, [pick, loadCounts]);
+    if (pick || peek) loadCounts();
+  }, [pick, peek, loadCounts]);
   const vote = key => {
     if (busy) return;
     setBusy(true);
@@ -1008,7 +1011,7 @@ function PollSection() {
     }
     fetch(POLL_HIT + key).then(done).catch(done);
   };
-  if (pick) {
+  if (pick || peek) {
     const total = counts ? POLL_CHAPTERS.reduce((s, c) => s + (counts[c.key] || 0), 0) : 0;
     return React.createElement(React.Fragment, null, React.createElement("h3", null, "Which chapter sounds most interesting?"), React.createElement("div", {
       className: "poll"
@@ -1050,7 +1053,13 @@ function PollSection() {
       className: "total"
     }, total + (total === 1 ? " reader vote" : " reader votes")) : null, React.createElement("p", {
       className: "note"
-    }, "One vote per browser.")));
+    }, "One vote per browser."), !pick ? React.createElement("p", {
+      className: "note"
+    }, React.createElement("button", {
+      type: "button",
+      className: "peeklink",
+      onClick: () => setPeek(false)
+    }, "\u2190 Back to voting")) : null));
   }
   return React.createElement(React.Fragment, null, React.createElement("h3", null, "Which chapter sounds most interesting?"), React.createElement("div", {
     className: "poll"
@@ -1068,7 +1077,17 @@ function PollSection() {
     className: "t"
   }, c.name))), React.createElement("p", {
     className: "note"
-  }, "Tap a chapter to cast your vote.")));
+  }, "Tap a chapter to cast your vote."), React.createElement("p", {
+    className: "note"
+  }, React.createElement("button", {
+    type: "button",
+    className: "peeklink",
+    onClick: () => {
+      setFailed(false);
+      setCounts(null);
+      setPeek(true);
+    }
+  }, "See results"))));
 }
 
 const TK_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
