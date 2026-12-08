@@ -123,6 +123,18 @@
   .poll .bar i { display:block; height:100%; background:var(--gold); border-radius:4px; }
   .poll .total { color:var(--muted); font-size:.92rem; margin:4px 0 2px; }
   .poll .note { color:var(--muted); font-size:.8rem; margin:8px 0 0; }
+  .ticker { overflow:hidden; background:var(--ic-bg); border:1px solid var(--card-border); border-radius:10px; height:40px; display:flex; align-items:center; margin:4px 0 16px; max-width:100%; }
+  .ticker .tk-track { display:flex; align-items:center; width:max-content; white-space:nowrap; animation:tickmove 40s linear infinite; }
+  .ticker:hover .tk-track, .ticker:active .tk-track, .ticker:focus-within .tk-track { animation-play-state:paused; }
+  .ticker .tk-half { display:flex; align-items:center; flex:none; }
+  .ticker .tk-item { display:inline-flex; align-items:baseline; gap:7px; font-size:.88rem; color:var(--head); }
+  .ticker .tk-tag { color:var(--gold); font-weight:800; font-size:.7rem; letter-spacing:.08em; }
+  .ticker .tk-date { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .ticker a.tk-item { text-decoration:none; }
+  .ticker a.tk-item:hover { text-decoration:underline; }
+  .ticker .tk-sep { color:var(--gold); font-size:.58rem; margin:0 18px; flex:none; }
+  @keyframes tickmove { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker { height:auto; padding:8px 12px; } .ticker .tk-track { animation:none; width:auto; white-space:normal; flex-wrap:wrap; row-gap:6px; } .ticker .tk-half { flex-wrap:wrap; row-gap:6px; } .ticker .tk-half.dup { display:none; } .ticker .tk-item { white-space:normal; } }
   blockquote.review { margin:0; background:var(--card); border:1px solid var(--card-border); border-left:5px solid var(--gold); border-radius:12px; padding:16px 18px; font-size:1rem; line-height:1.6; }
   blockquote.review footer { text-align:left; margin-top:10px; font-size:.85rem; }
   blockquote.review a { color:var(--head); }
@@ -712,7 +724,7 @@ function BookPanel({
     className: "book"
   }, /*#__PURE__*/React.createElement("h2", null, "Ideas That Refused to Die"), /*#__PURE__*/React.createElement("p", {
     className: "sub"
-  }, "Eight Ideas, One Pattern Map — rebuilt with AI agents, working models, and honest numbers."), /*#__PURE__*/React.createElement("div", {
+  }, "Eight Ideas, One Pattern Map — rebuilt with AI agents, working models, and honest numbers."), /*#__PURE__*/React.createElement(LatestTicker, null), /*#__PURE__*/React.createElement("div", {
     className: "editions"
   }, editions.map(ed => /*#__PURE__*/React.createElement(EditionCard, {
     key: ed.id,
@@ -1054,6 +1066,89 @@ function PollSection() {
   }, c.name))), React.createElement("p", {
     className: "note"
   }, "Tap a chapter to cast your vote.")));
+}
+
+const TK_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function tkFmtDate(iso) {
+  const p = String(iso).split('-');
+  if (p.length !== 3) return String(iso);
+  const m = TK_MONTHS[parseInt(p[1], 10) - 1] || '';
+  return m + ' ' + parseInt(p[2], 10) + ', ' + p[0];
+}
+function tkToday() {
+  const d = new Date();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return d.getFullYear() + '-' + mm + '-' + dd;
+}
+function LatestTicker() {
+  const [entries, setEntries] = React.useState(null);
+  React.useEffect(() => {
+    if (typeof fetch !== 'function') return;
+    let live = true;
+    fetch('latest.json').then(r => r.json()).then(j => {
+      if (!live) return;
+      if (!j || !Array.isArray(j.latest) || !Array.isArray(j.upcoming)) return;
+      const ok = it => it && typeof it.date === 'string' && typeof it.title === 'string';
+      const today = tkToday();
+      const lat = j.latest.filter(ok).slice().sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0).slice(0, 5).map(it => ({
+        kind: 'LATEST',
+        date: it.date,
+        title: it.title,
+        link: typeof it.link === 'string' ? it.link : null
+      }));
+      const up = j.upcoming.filter(ok).filter(it => it.date >= today).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0).slice(0, 5).map(it => ({
+        kind: 'UPCOMING',
+        date: it.date,
+        title: it.title,
+        link: typeof it.link === 'string' ? it.link : null
+      }));
+      const all = lat.concat(up);
+      if (all.length) setEntries(all);
+    }).catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (!entries) return null;
+  const half = dup => React.createElement("span", {
+    className: "tk-half" + (dup ? " dup" : ""),
+    "aria-hidden": dup ? "true" : undefined
+  }, entries.map((e, i) => {
+    const inner = [React.createElement("span", {
+      key: "g",
+      className: "tk-tag"
+    }, e.kind), " \u2014 ", React.createElement("span", {
+      key: "d",
+      className: "tk-date"
+    }, tkFmtDate(e.date)), ": ", React.createElement("span", {
+      key: "t",
+      className: "tk-title"
+    }, e.title)];
+    const item = e.link ? React.createElement("a", {
+      key: "i" + i,
+      className: "tk-item",
+      href: e.link
+    }, inner) : React.createElement("span", {
+      key: "i" + i,
+      className: "tk-item"
+    }, inner);
+    const sep = React.createElement("span", {
+      key: "s" + i,
+      className: "tk-sep",
+      "aria-hidden": "true"
+    }, "\u25C6");
+    return React.createElement(React.Fragment, {
+      key: (dup ? "b" : "a") + i
+    }, item, sep);
+  }));
+  return React.createElement("div", {
+    className: "ticker",
+    role: "marquee",
+    "aria-label": "Latest and upcoming"
+  }, React.createElement("div", {
+    className: "tk-track"
+  }, half(false), half(true)));
 }
 
 function ReviewsSection() {
