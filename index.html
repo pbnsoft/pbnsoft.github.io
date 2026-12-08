@@ -141,6 +141,7 @@
   .links a.hasimg { flex-direction:column; align-items:stretch; gap:9px; }
   .cardimg { width:100%; height:118px; object-fit:cover; border-radius:8px; display:block; }
   .cardimg.contain { object-fit:contain; background:#0a1826; }
+  .cardimg.top { object-position:50% 15%; }
   .sharebar { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:30px; }
   .sharebar a, .sharebar button { background:var(--btn); color:#fff; border:none; text-decoration:none; padding:9px 16px; border-radius:999px; font-size:.88rem; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:7px; }
   .player { position:relative; padding-top:56.25%; border-radius:12px; overflow:hidden; margin:0 0 14px; box-shadow:0 6px 22px rgba(0,0,0,.35); background:#000; }
@@ -272,6 +273,7 @@ const CONNECT = [{
   href: 'https://www.linkedin.com/in/bala-natarajan-70098650',
   title: 'LinkedIn',
   img: 'photo.jpg',
+  pos: 'top',
   desc: 'Career, articles, and the Saturday chapter-film series',
   icon: 'linkedin'
 }, {
@@ -754,7 +756,7 @@ function LinkCard({
     href: item.href,
     className: item.cls + (item.img ? " hasimg" : "")
   }, item.img ? /*#__PURE__*/React.createElement("img", {
-    className: "cardimg" + (item.fit === 'contain' ? " contain" : ""),
+    className: "cardimg" + (item.fit === 'contain' ? " contain" : "") + (item.pos === 'top' ? " top" : ""),
     src: item.img,
     alt: item.title,
     loading: "lazy"
