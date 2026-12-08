@@ -113,6 +113,10 @@
   .poll .prow:disabled { opacity:.6; cursor:default; }
   .poll .prow .n { color:var(--gold); font-weight:700; font-size:1.05rem; min-width:1.2em; }
   .poll .prow .t { font-weight:700; font-size:.97rem; }
+  .poll .prow.voted { cursor:default; }
+  .poll .prow.mine { border-color:var(--gold); }
+  .poll .prow .cnt { margin-left:auto; font-weight:700; color:var(--gold); font-variant-numeric:tabular-nums; }
+  .poll .prow .cnt.zero { color:var(--muted); }
   .poll .rrow { background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:11px 15px; margin:0 0 9px; }
   .poll .rrow.mine { border-color:var(--gold); }
   .poll .rhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:.95rem; }
@@ -993,6 +997,7 @@ function PollSection() {
         m[c.key] = vals[i];
       });
       setCounts(m);
+      setFailed(false);
     }).catch(() => setFailed(true));
   }, []);
   React.useEffect(() => {
@@ -1014,6 +1019,34 @@ function PollSection() {
     }
     fetch(POLL_HIT + key).then(done).catch(done);
   };
+  if (pick && !peek) {
+    const vtotal = counts ? POLL_CHAPTERS.reduce((s, c) => s + (counts[c.key] || 0), 0) : 0;
+    return React.createElement(React.Fragment, null, React.createElement("h3", null, "Which chapter sounds most interesting?"), React.createElement("div", {
+      className: "poll"
+    }, POLL_CHAPTERS.map((c, i) => React.createElement("div", {
+      key: c.key,
+      className: "prow voted" + (pick === c.key ? " mine" : ""),
+      style: {
+        '--c': c.color
+      }
+    }, React.createElement("span", {
+      className: "n"
+    }, i + 1), React.createElement("span", {
+      className: "t"
+    }, c.name, pick === c.key ? React.createElement("span", {
+      className: "yourpick"
+    }, "Your pick") : null), counts ? React.createElement("span", {
+      className: "cnt" + ((counts[c.key] || 0) === 0 ? " zero" : "")
+    }, String(counts[c.key] || 0)) : null)), counts === null && !failed ? React.createElement("p", {
+      className: "total"
+    }, "Loading results\u2026") : null, failed ? React.createElement("p", {
+      className: "total"
+    }, "Results unavailable right now.") : null, counts ? React.createElement("p", {
+      className: "total"
+    }, vtotal + (vtotal === 1 ? " reader vote" : " reader votes")) : null, React.createElement("p", {
+      className: "note"
+    }, "One vote per browser.")));
+  }
   if (pick || peek) {
     const total = counts ? POLL_CHAPTERS.reduce((s, c) => s + (counts[c.key] || 0), 0) : 0;
     return React.createElement(React.Fragment, null, React.createElement("h3", null, "Which chapter sounds most interesting?"), React.createElement("div", {
