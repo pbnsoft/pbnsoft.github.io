@@ -117,10 +117,13 @@
   .poll .rrow.mine { border-color:var(--gold); }
   .poll .rhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:.95rem; }
   .poll .rhead .t { font-weight:700; }
-  .poll .rhead .v { color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
   .poll .yourpick { color:var(--gold); font-size:.7rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; margin-left:8px; }
-  .poll .bar { height:8px; background:var(--ic-bg); border-radius:4px; margin-top:8px; overflow:hidden; }
-  .poll .bar i { display:block; height:100%; background:var(--gold); border-radius:4px; }
+  .poll .barrow { display:flex; align-items:center; gap:8px; margin-top:9px; }
+  .poll .barfill { height:12px; border-radius:6px; background-color:var(--gold); background-image:linear-gradient(90deg, rgba(0,0,0,.16), rgba(255,255,255,.16)); flex:0 1 auto; }
+  .poll .barfill.zero { background:var(--soon-border); }
+  .poll .bcount { font-weight:700; color:var(--gold); font-variant-numeric:tabular-nums; }
+  .poll .bcount.zero { color:var(--muted); }
+  .poll .bpct { color:var(--muted); font-size:.85rem; white-space:nowrap; }
   .poll .total { color:var(--muted); font-size:.92rem; margin:4px 0 2px; }
   .poll .note { color:var(--muted); font-size:.8rem; margin:8px 0 0; }
   .poll .peeklink { background:none; border:none; padding:0; margin:0; color:var(--muted); font:inherit; font-size:.8rem; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
@@ -1040,15 +1043,18 @@ function PollSection() {
         className: "t"
       }, i + 1 + ". " + c.name, pick === c.key ? React.createElement("span", {
         className: "yourpick"
-      }, "Your pick") : null), React.createElement("span", {
-        className: "v"
-      }, v + " \u00B7 " + pct + "%")), React.createElement("div", {
-        className: "bar"
-      }, React.createElement("i", {
+      }, "Your pick") : null)), React.createElement("div", {
+        className: "barrow"
+      }, React.createElement("span", {
+        className: "barfill" + (v === 0 ? " zero" : ""),
         style: {
-          width: pct + "%"
+          width: v === 0 ? "4px" : pct + "%"
         }
-      })));
+      }), React.createElement("span", {
+        className: "bcount" + (v === 0 ? " zero" : "")
+      }, String(v)), React.createElement("span", {
+        className: "bpct"
+      }, "\u00B7 " + pct + "%")));
     }) : null, counts ? React.createElement("p", {
       className: "total"
     }, total + (total === 1 ? " reader vote" : " reader votes")) : null, React.createElement("p", {
