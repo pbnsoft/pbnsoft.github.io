@@ -872,50 +872,55 @@ const IDEAS = [{
   name: 'GasPath',
   img: 'idea-gaspath.jpg',
   color: '#0b6bc7',
-  hook: 'Reserve corridors and pipelines that route crude oil and refined products around closed sea lanes',
+  hook: 'When the straits close, the oil still has to move. This is the corridor that moves it.',
   demo: 'https://is.gd/pbngaspath'
 }, {
   name: 'Appliance Passport',
   img: 'idea-appliance.jpg',
   color: '#ea580c',
-  hook: 'A passport and a VIN-style ID number for every appliance — its history travels with it',
+  hook: 'Cars have VINs. Your fridge has nothing — until it gets a passport.',
   demo: 'https://is.gd/pbnappliance2'
 }, {
   name: 'Care',
   img: 'idea-care.jpg',
   color: '#be185d',
-  hook: 'A customer-care assistant designed around what she will not do',
+  hook: 'Recommendations that ask permission first, and never try to sell you anything.',
   demo: 'https://is.gd/pbncare'
 }, {
   name: 'Clean Energy',
   img: 'idea-clean-energy.jpg',
   color: '#15803d',
-  hook: 'Wind turbines on moving cars, tested honestly — the model says it loses, and the book prints that',
+  hook: 'The chapter where the physics said no — and got published anyway.',
   demo: 'https://is.gd/pbnenergy'
 }, {
   name: 'Claim Processing',
   img: 'idea-claims.jpg',
   color: '#7c3aed',
-  hook: 'A validation gate that catches bad claims before they enter the system',
+  hook: 'Ten rules that stop a bad claim before it costs anyone anything.',
   demo: 'https://is.gd/pbnclaims'
 }, {
   name: 'Circuit Breaker',
   img: 'idea-circuit-breaker.jpg',
   color: '#ca8a04',
-  hook: 'Trip switches that stop one failing service from cascading through everything',
+  hook: 'One bad update, 8.5 million machines down — and the pattern that contains the blast.',
   demo: 'https://is.gd/pbnbreaker'
 }, {
   name: 'Visual Shipper',
   img: 'idea-shipper.jpg',
   color: '#7c4a21',
-  hook: 'Computer vision that checks what is actually in the box before it ships',
+  hook: 'A camera at the dock door, so the wrong box never leaves the building.',
   demo: 'https://is.gd/pbnshipper'
 }, {
   name: 'ProLiant Analyzer',
   img: 'idea-proliant.jpg',
   color: '#4338ca',
-  hook: 'Finding the failure hiding in server support data before the outage',
+  hook: 'The 2010 idea that read server power to find the machines lying about their health.',
   demo: 'https://is.gd/pbnproliant'
+}, {
+  name: 'Capstone: Anatomy of an Outage',
+  img: 'idea-dev.jpg',
+  color: '#0f766e',
+  hook: 'One real outage, taken apart hour by hour and scored against all eight ideas.'
 }];
 
 function Countdown() {
@@ -942,7 +947,7 @@ function Countdown() {
 function InsideSection() {
   return React.createElement(React.Fragment, null, React.createElement("h3", null, "Inside the book"), React.createElement("div", {
     className: "chips"
-  }, IDEAS.map(i => React.createElement("a", {
+  }, IDEAS.map(i => i.demo ? React.createElement("a", {
     key: i.name,
     href: i.demo,
     target: "_blank",
@@ -961,7 +966,24 @@ function InsideSection() {
     className: "d"
   }, i.hook), React.createElement("span", {
     className: "go"
-  }, "Try the live demo \u2192")))));
+  }, "Try the live demo \u2192")) : React.createElement("span", {
+    key: i.name,
+    className: "card",
+    style: {
+      '--c': i.color
+    }
+  }, React.createElement("img", {
+    className: "ideaimg",
+    src: i.img,
+    alt: i.name,
+    loading: "lazy"
+  }), React.createElement("span", {
+    className: "soonb"
+  }, "Opens Feb 12, 2027"), React.createElement("span", {
+    className: "t"
+  }, i.name), React.createElement("span", {
+    className: "d"
+  }, i.hook)))));
 }
 
 const POLL_CHAPTERS = [{
