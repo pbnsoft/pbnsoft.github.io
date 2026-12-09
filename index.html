@@ -142,6 +142,16 @@
   .asksub { color:var(--muted); font-size:.8rem; line-height:1.45; margin-top:2px; }
   .askx { flex:0 0 auto; background:none; border:none; color:var(--muted); font-size:1.4rem; line-height:1; cursor:pointer; padding:1px 6px; font-family:inherit; }
   .askx:hover { color:var(--gold); }
+  .asktabs { display:flex; align-items:center; gap:4px; padding:10px 12px 0; border-bottom:1px solid var(--card-border); background:var(--ic-bg); }
+  .asktab { background:none; border:none; border-bottom:3px solid transparent; color:var(--muted); font:inherit; font-weight:700; font-size:.95rem; padding:7px 13px 9px; cursor:pointer; }
+  .asktab:hover { color:var(--head); }
+  .asktab.on { color:var(--head); border-bottom-color:var(--gold); }
+  .asktabs .askx { margin-left:auto; }
+  .askpane { display:flex; flex-direction:column; flex:1 1 auto; min-height:0; }
+  .askpane.off { display:none; }
+  .asksub2 { color:var(--muted); font-size:.8rem; line-height:1.45; padding:10px 14px 0; }
+  .askpollwrap { flex:1 1 auto; min-height:0; overflow-y:auto; padding:14px; }
+  .askpollwrap h3 { margin:0 0 10px; }
   .askmsgs { display:flex; flex-direction:column; gap:9px; flex:1 1 auto; min-height:110px; overflow-y:auto; padding:14px 14px 4px; }
   .askm { max-width:88%; padding:9px 12px; border-radius:13px; font-size:.9rem; line-height:1.45; white-space:pre-wrap; overflow-wrap:break-word; }
   .askm.bot { align-self:flex-start; background:var(--ic-bg); border:1px solid var(--card-border); border-bottom-left-radius:4px; color:var(--ink); }
@@ -1149,6 +1159,161 @@ function PollSection() {
   }, "See results"))));
 }
 
+function PanelPoll() {
+  const [pick, setPick] = React.useState(() => {
+    try {
+      return localStorage.getItem('pbnPollVote') || null;
+    } catch (e) {
+      return null;
+    }
+  });
+  const [counts, setCounts] = React.useState(null);
+  const [failed, setFailed] = React.useState(false);
+  const [busy, setBusy] = React.useState(false);
+  const [peek, setPeek] = React.useState(false);
+  const loadCounts = React.useCallback(() => {
+    if (typeof fetch !== 'function') {
+      setFailed(true);
+      return;
+    }
+    Promise.all(POLL_CHAPTERS.map(c => fetch(POLL_GET + c.key).then(r => r.json()).then(j => typeof j.value === 'number' ? j.value : 0))).then(vals => {
+      const m = {};
+      POLL_CHAPTERS.forEach((c, i) => {
+        m[c.key] = vals[i];
+      });
+      setCounts(m);
+      setFailed(false);
+    }).catch(() => setFailed(true));
+  }, []);
+  React.useEffect(() => {
+    if (pick || peek) loadCounts();
+  }, [pick, peek, loadCounts]);
+  const vote = key => {
+    if (busy) return;
+    setBusy(true);
+    const done = () => {
+      try {
+        localStorage.setItem('pbnPollVote', key);
+      } catch (e) {}
+      setPick(key);
+      setBusy(false);
+    };
+    if (typeof fetch !== 'function') {
+      done();
+      return;
+    }
+    fetch(POLL_HIT + key).then(done).catch(done);
+  };
+  if (pick && !peek) {
+    const vtotal = counts ? POLL_CHAPTERS.reduce((s, c) => s + (counts[c.key] || 0), 0) : 0;
+    return React.createElement(React.Fragment, null, React.createElement("h3", null, "Which chapter sounds most interesting?"), React.createElement("div", {
+      className: "poll"
+    }, POLL_CHAPTERS.map((c, i) => React.createElement("div", {
+      key: c.key,
+      className: "prow voted" + (pick === c.key ? " mine" : ""),
+      style: {
+        '--c': c.color
+      }
+    }, React.createElement("span", {
+      className: "n"
+    }, i + 1), React.createElement("span", {
+      className: "t"
+    }, c.name, pick === c.key ? React.createElement("span", {
+      className: "yourpick"
+    }, "Your pick") : null), counts ? React.createElement("span", {
+      className: "cnt" + ((counts[c.key] || 0) === 0 ? " zero" : "")
+    }, String(counts[c.key] || 0)) : null)), counts === null && !failed ? React.createElement("p", {
+      className: "total"
+    }, "Loading results\u2026") : null, failed ? React.createElement("p", {
+      className: "total"
+    }, "Results unavailable right now.") : null, counts ? React.createElement("p", {
+      className: "total"
+    }, vtotal + (vtotal === 1 ? " reader vote" : " reader votes")) : null, React.createElement("p", {
+      className: "note"
+    }, "One vote per browser.")));
+  }
+  if (pick || peek) {
+    const total = counts ? POLL_CHAPTERS.reduce((s, c) => s + (counts[c.key] || 0), 0) : 0;
+    return React.createElement(React.Fragment, null, React.createElement("h3", null, "Which chapter sounds most interesting?"), React.createElement("div", {
+      className: "poll"
+    }, counts === null && !failed ? React.createElement("p", {
+      className: "total"
+    }, "Loading results\u2026") : null, failed ? React.createElement("p", {
+      className: "total"
+    }, "Results unavailable right now.") : null, failed ? POLL_CHAPTERS.map((c, i) => React.createElement("div", {
+      key: c.key,
+      className: "rrow" + (pick === c.key ? " mine" : "")
+    }, React.createElement("div", {
+      className: "rhead"
+    }, React.createElement("span", {
+      className: "t"
+    }, i + 1 + ". " + c.name, pick === c.key ? React.createElement("span", {
+      className: "yourpick"
+    }, "Your pick") : null)))) : null, counts ? POLL_CHAPTERS.map((c, i) => {
+      const v = counts[c.key] || 0;
+      const pct = total > 0 ? Math.round(v / total * 100) : 0;
+      return React.createElement("div", {
+        key: c.key,
+        className: "rrow" + (pick === c.key ? " mine" : "")
+      }, React.createElement("div", {
+        className: "rhead"
+      }, React.createElement("span", {
+        className: "t"
+      }, i + 1 + ". " + c.name, pick === c.key ? React.createElement("span", {
+        className: "yourpick"
+      }, "Your pick") : null)), React.createElement("div", {
+        className: "barrow"
+      }, React.createElement("span", {
+        className: "barfill" + (v === 0 ? " zero" : ""),
+        style: {
+          width: v === 0 ? "4px" : pct + "%"
+        }
+      }), React.createElement("span", {
+        className: "bcount" + (v === 0 ? " zero" : "")
+      }, String(v)), React.createElement("span", {
+        className: "bpct"
+      }, "\u00B7 " + pct + "%")));
+    }) : null, counts ? React.createElement("p", {
+      className: "total"
+    }, total + (total === 1 ? " reader vote" : " reader votes")) : null, React.createElement("p", {
+      className: "note"
+    }, "One vote per browser."), !pick ? React.createElement("p", {
+      className: "note"
+    }, React.createElement("button", {
+      type: "button",
+      className: "peeklink",
+      onClick: () => setPeek(false)
+    }, "\u2190 Back to voting")) : null));
+  }
+  return React.createElement(React.Fragment, null, React.createElement("h3", null, "Which chapter sounds most interesting?"), React.createElement("div", {
+    className: "poll"
+  }, POLL_CHAPTERS.map((c, i) => React.createElement("button", {
+    key: c.key,
+    className: "prow",
+    style: {
+      '--c': c.color
+    },
+    disabled: busy,
+    onClick: () => vote(c.key)
+  }, React.createElement("span", {
+    className: "n"
+  }, i + 1), React.createElement("span", {
+    className: "t"
+  }, c.name))), React.createElement("p", {
+    className: "note"
+  }, "Tap a chapter to cast your vote."), React.createElement("p", {
+    className: "note"
+  }, React.createElement("button", {
+    type: "button",
+    className: "peeklink",
+    onClick: () => {
+      setFailed(false);
+      setCounts(null);
+      setPeek(true);
+    }
+  }, "See results"))));
+}
+
 const TK_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function tkFmtDate(iso) {
   const p = String(iso).split('-');
@@ -1278,6 +1443,7 @@ function askAnswer(q) {
 }
 function AskWidget() {
   const [open, setOpen] = React.useState(false);
+  const [ptab, setPtab] = React.useState("ask");
   const [msgs, setMsgs] = React.useState(() => [{
     who: "bot",
     text: ASK_GREETING
@@ -1287,7 +1453,7 @@ function AskWidget() {
   React.useEffect(() => {
     const el = listRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [msgs, open]);
+  }, [msgs, open, ptab]);
   const ask = q => {
     const text = String(q || "").trim();
     if (!text) return;
@@ -1303,21 +1469,29 @@ function AskWidget() {
   return React.createElement(React.Fragment, null, open ? React.createElement("div", {
     className: "askpanel",
     role: "dialog",
-    "aria-label": "Ask about the book"
+    "aria-label": "Ask about the book and reader poll"
   }, React.createElement("div", {
-    className: "askhead"
-  }, React.createElement("div", {
-    className: "asktitles"
-  }, React.createElement("div", {
-    className: "asktitle"
-  }, "Ask about the book"), React.createElement("div", {
-    className: "asksub"
-  }, "Answers written from the book itself \u2014 ask about a chapter, the numbers, prices, or the author.")), React.createElement("button", {
+    className: "asktabs"
+  }, React.createElement("button", {
+    type: "button",
+    className: "asktab" + (ptab === "ask" ? " on" : ""),
+    "aria-pressed": ptab === "ask",
+    onClick: () => setPtab("ask")
+  }, "Ask"), React.createElement("button", {
+    type: "button",
+    className: "asktab" + (ptab === "vote" ? " on" : ""),
+    "aria-pressed": ptab === "vote",
+    onClick: () => setPtab("vote")
+  }, "Vote"), React.createElement("button", {
     type: "button",
     className: "askx",
-    "aria-label": "Close chat",
+    "aria-label": "Close panel",
     onClick: () => setOpen(false)
   }, "\u00D7")), React.createElement("div", {
+    className: "askpane" + (ptab === "ask" ? "" : " off")
+  }, React.createElement("div", {
+    className: "asksub2"
+  }, "Answers written from the book itself \u2014 ask about a chapter, the numbers, prices, or the author."), React.createElement("div", {
     className: "askmsgs",
     ref: listRef
   }, msgs.map((m, i) => React.createElement("div", {
@@ -1348,11 +1522,15 @@ function AskWidget() {
     type: "button",
     className: "askbtn",
     onClick: () => ask(draft)
-  }, "Ask"))) : null, React.createElement("button", {
+  }, "Ask"))), React.createElement("div", {
+    className: "askpane" + (ptab === "vote" ? "" : " off")
+  }, React.createElement("div", {
+    className: "askpollwrap"
+  }, React.createElement(PanelPoll, null)))) : null, React.createElement("button", {
     type: "button",
     className: "askfab",
     "aria-expanded": open,
-    "aria-label": "Ask about the book",
+    "aria-label": "Ask about the book or vote in the reader poll",
     onClick: () => setOpen(o => !o)
   }, React.createElement("svg", {
     className: "askic",
@@ -1361,7 +1539,7 @@ function AskWidget() {
   }, React.createElement("path", {
     d: "M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z",
     fill: "currentColor"
-  })), "Ask the book"));
+  })), "Ask \u00B7 Vote"));
 }
 
 function ReviewsSection() {
