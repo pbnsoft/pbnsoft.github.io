@@ -162,6 +162,20 @@
   .askin { display:flex; gap:8px; padding:10px 14px 14px; }
   .askin input { flex:1 1 auto; min-width:0; padding:10px 12px; border-radius:10px; border:1px solid var(--card-border); background:var(--bg); color:var(--ink); font:inherit; font-size:.92rem; }
   .askin .askbtn { flex:0 0 auto; background:var(--gold); color:#221c05; border:none; border-radius:10px; padding:10px 18px; font:inherit; font-weight:700; font-size:.92rem; cursor:pointer; }
+  .votestrip { display:flex; align-items:center; gap:14px; background:var(--card); border:1px solid var(--card-border); border-left:5px solid var(--gold); border-radius:12px; padding:13px 16px; margin:14px 0 4px; box-shadow:0 1px 6px rgba(11,42,74,.05); }
+  .votestrip .vt-text { flex:1 1 auto; font-size:.95rem; line-height:1.45; }
+  .votestrip .vt-btn { flex:0 0 auto; background:var(--gold); color:#221c05; border:none; border-radius:999px; padding:9px 20px; font:inherit; font-weight:700; font-size:.9rem; cursor:pointer; }
+  .votestrip .vt-btn:hover { filter:brightness(1.07); }
+  .votenudge { position:fixed; right:16px; bottom:70px; z-index:59; width:min(92vw,340px); background:var(--card); border:1px solid var(--card-border); border-radius:14px; box-shadow:0 12px 34px rgba(0,0,0,.4); padding:15px 16px 14px; animation:vnin .35s ease-out; }
+  @keyframes vnin { from { transform:translateY(14px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+  @media (prefers-reduced-motion: reduce) { .votenudge { animation:none; } }
+  .votenudge .vn-head { font-weight:700; color:var(--head); font-size:.98rem; }
+  .votenudge .vn-line { color:var(--ink); font-size:.9rem; line-height:1.45; margin:5px 0 12px; }
+  .votenudge .vn-btns { display:flex; gap:9px; }
+  .votenudge .vn-vote { background:var(--gold); color:#221c05; border:none; border-radius:999px; padding:8px 18px; font:inherit; font-weight:700; font-size:.88rem; cursor:pointer; }
+  .votenudge .vn-vote:hover { filter:brightness(1.07); }
+  .votenudge .vn-no { background:transparent; color:var(--muted); border:1px solid var(--card-border); border-radius:999px; padding:8px 16px; font:inherit; font-size:.88rem; cursor:pointer; }
+  .votenudge .vn-no:hover { color:var(--gold); border-color:var(--gold); }
   .ticker { overflow:hidden; background:var(--ic-bg); border:1px solid var(--card-border); border-radius:10px; height:40px; display:flex; align-items:center; margin:4px 0 16px; max-width:100%; }
   .ticker .tk-track { display:flex; align-items:center; width:max-content; white-space:nowrap; animation:tickmove 90s linear infinite; }
   .ticker:hover .tk-track, .ticker:active .tk-track, .ticker:focus-within .tk-track { animation-play-state:paused; }
@@ -1308,6 +1322,25 @@ function askAnswer(q) {
   });
   return ans;
 }
+function VoteStrip() {
+  const [voted] = React.useState(() => {
+    try {
+      return !!localStorage.getItem('pbnPollVote');
+    } catch (e) {
+      return false;
+    }
+  });
+  if (voted) return null;
+  return React.createElement("div", {
+    className: "votestrip"
+  }, React.createElement("span", {
+    className: "vt-text"
+  }, "Which chapter caught your eye? Cast your vote \u2014 it takes five seconds."), React.createElement("button", {
+    type: "button",
+    className: "vt-btn",
+    onClick: () => window.dispatchEvent(new CustomEvent('pbn-open-vote'))
+  }, "Vote"));
+}
 function AskWidget() {
   const [open, setOpen] = React.useState(false);
   const [ptab, setPtab] = React.useState("ask");
@@ -1321,6 +1354,36 @@ function AskWidget() {
     const el = listRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [msgs, open, ptab]);
+  const [nudge, setNudge] = React.useState(false);
+  const openRef = React.useRef(false);
+  openRef.current = open;
+  const openVote = React.useCallback(() => {
+    setPtab("vote");
+    setOpen(true);
+  }, []);
+  React.useEffect(() => {
+    const h = () => openVote();
+    window.addEventListener('pbn-open-vote', h);
+    return () => window.removeEventListener('pbn-open-vote', h);
+  }, [openVote]);
+  React.useEffect(() => {
+    let seen = false;
+    let voted = false;
+    try {
+      seen = !!localStorage.getItem('pbnVoteNudgeSeen');
+      voted = !!localStorage.getItem('pbnPollVote');
+    } catch (e) {}
+    if (seen || voted) return;
+    const t = setTimeout(() => {
+      if (openRef.current) return;
+      try {
+        if (localStorage.getItem('pbnPollVote')) return;
+        localStorage.setItem('pbnVoteNudgeSeen', '1');
+      } catch (e) {}
+      setNudge(true);
+    }, 25000);
+    return () => clearTimeout(t);
+  }, []);
   const ask = q => {
     const text = String(q || "").trim();
     if (!text) return;
@@ -1333,7 +1396,28 @@ function AskWidget() {
     }]));
     setDraft("");
   };
-  return React.createElement(React.Fragment, null, open ? React.createElement("div", {
+  return React.createElement(React.Fragment, null, nudge ? React.createElement("div", {
+    className: "votenudge",
+    role: "dialog",
+    "aria-label": "Vote for your favorite chapter"
+  }, React.createElement("div", {
+    className: "vn-head"
+  }, "Enjoying the tour?"), React.createElement("p", {
+    className: "vn-line"
+  }, "Vote for your favorite chapter \u2014 it takes five seconds."), React.createElement("div", {
+    className: "vn-btns"
+  }, React.createElement("button", {
+    type: "button",
+    className: "vn-vote",
+    onClick: () => {
+      setNudge(false);
+      openVote();
+    }
+  }, "Vote"), React.createElement("button", {
+    type: "button",
+    className: "vn-no",
+    onClick: () => setNudge(false)
+  }, "Not now"))) : null, open ? React.createElement("div", {
     className: "askpanel",
     role: "dialog",
     "aria-label": "Ask about the book and reader poll"
@@ -1398,7 +1482,10 @@ function AskWidget() {
     className: "askfab",
     "aria-expanded": open,
     "aria-label": "Ask about the book or vote in the reader poll",
-    onClick: () => setOpen(o => !o)
+    onClick: () => {
+      setNudge(false);
+      setOpen(o => !o);
+    }
   }, React.createElement("svg", {
     className: "askic",
     viewBox: "0 0 24 24",
@@ -1752,7 +1839,7 @@ function App() {
     setTab: setTab
   }), tab === "book" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(BookPanel, {
     only: only
-  }), /*#__PURE__*/React.createElement(InsideSection, null), /*#__PURE__*/React.createElement(ReviewsSection, null)), tab === "models" && /*#__PURE__*/React.createElement(ModelsSection, null), tab === "watch" && /*#__PURE__*/React.createElement(WatchSection, null), tab === "about" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(AboutSection, null), /*#__PURE__*/React.createElement(LinkSection, {
+  }), /*#__PURE__*/React.createElement(InsideSection, null), /*#__PURE__*/React.createElement(VoteStrip, null), /*#__PURE__*/React.createElement(ReviewsSection, null)), tab === "models" && /*#__PURE__*/React.createElement(ModelsSection, null), tab === "watch" && /*#__PURE__*/React.createElement(WatchSection, null), tab === "about" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(AboutSection, null), /*#__PURE__*/React.createElement(LinkSection, {
     id: "articles",
     title: "Articles",
     items: ARTICLES
