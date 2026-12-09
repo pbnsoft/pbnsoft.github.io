@@ -132,6 +132,26 @@
   .poll .note { color:var(--muted); font-size:.8rem; margin:8px 0 0; }
   .poll .peeklink { background:none; border:none; padding:0; margin:0; color:var(--muted); font:inherit; font-size:.8rem; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
   .poll .peeklink:hover { color:var(--gold); }
+  .askfab { position:fixed; right:16px; bottom:16px; z-index:60; display:inline-flex; align-items:center; gap:8px; background:var(--gold); color:#221c05; border:none; border-radius:999px; padding:11px 18px; font:inherit; font-weight:700; font-size:.92rem; cursor:pointer; box-shadow:0 6px 22px rgba(0,0,0,.35); }
+  .askfab:hover { filter:brightness(1.07); }
+  .askfab .askic { width:18px; height:18px; flex:0 0 auto; }
+  .askpanel { position:fixed; right:16px; bottom:70px; z-index:60; width:min(92vw,380px); max-height:min(72vh,620px); display:flex; flex-direction:column; background:var(--card); border:1px solid var(--card-border); border-radius:14px; box-shadow:0 12px 34px rgba(0,0,0,.4); overflow:hidden; }
+  .askhead { display:flex; align-items:flex-start; gap:10px; padding:12px 14px 10px; border-bottom:1px solid var(--card-border); background:var(--ic-bg); }
+  .asktitles { flex:1 1 auto; min-width:0; }
+  .asktitle { font-weight:700; color:var(--head); font-size:.98rem; }
+  .asksub { color:var(--muted); font-size:.8rem; line-height:1.45; margin-top:2px; }
+  .askx { flex:0 0 auto; background:none; border:none; color:var(--muted); font-size:1.4rem; line-height:1; cursor:pointer; padding:1px 6px; font-family:inherit; }
+  .askx:hover { color:var(--gold); }
+  .askmsgs { display:flex; flex-direction:column; gap:9px; flex:1 1 auto; min-height:110px; overflow-y:auto; padding:14px 14px 4px; }
+  .askm { max-width:88%; padding:9px 12px; border-radius:13px; font-size:.9rem; line-height:1.45; white-space:pre-wrap; overflow-wrap:break-word; }
+  .askm.bot { align-self:flex-start; background:var(--ic-bg); border:1px solid var(--card-border); border-bottom-left-radius:4px; color:var(--ink); }
+  .askm.user { align-self:flex-end; background:var(--btn); color:#fff; border-bottom-right-radius:4px; }
+  .askchips { display:flex; flex-wrap:wrap; gap:7px; padding:10px 14px 2px; }
+  .askchip { background:transparent; border:1px solid var(--gold); color:var(--ink); border-radius:999px; padding:5px 11px; font:inherit; font-size:.8rem; cursor:pointer; }
+  .askchip:hover { background:var(--gold); color:#221c05; }
+  .askin { display:flex; gap:8px; padding:10px 14px 14px; }
+  .askin input { flex:1 1 auto; min-width:0; padding:10px 12px; border-radius:10px; border:1px solid var(--card-border); background:var(--bg); color:var(--ink); font:inherit; font-size:.92rem; }
+  .askin .askbtn { flex:0 0 auto; background:var(--gold); color:#221c05; border:none; border-radius:10px; padding:10px 18px; font:inherit; font-weight:700; font-size:.92rem; cursor:pointer; }
   .ticker { overflow:hidden; background:var(--ic-bg); border:1px solid var(--card-border); border-radius:10px; height:40px; display:flex; align-items:center; margin:4px 0 16px; max-width:100%; }
   .ticker .tk-track { display:flex; align-items:center; width:max-content; white-space:nowrap; animation:tickmove 90s linear infinite; }
   .ticker:hover .tk-track, .ticker:active .tk-track, .ticker:focus-within .tk-track { animation-play-state:paused; }
@@ -1212,6 +1232,138 @@ function LatestTicker() {
   }, half(false), half(true)));
 }
 
+const ASK_BANK = [
+  {k: ["what is this book", "about the book", "what's the book", "book about", "overview", "describe the book"], a: "Ideas That Refused to Die collects eight technology ideas from Bala Natarajan\u2019s thirty-year career \u2014 each one rebuilt as a working model and reported with honest numbers, including the one the physics rejected. Every chapter follows the same 13-section treatment: the idea, the incident record, the costs, the stress test, and a working demo. Edition 2.0 adds a ninth, capstone chapter that takes one real outage apart with all eight patterns."},
+  {k: ["chapter", "contents", "table of contents", "list of"], a: "The chapters, latest first:\n1. GasPath \u2014 an energy-reserve corridor that bypasses sea chokepoints\n2. Appliance Passport and AIN \u2014 a VIN-style identity for appliances\n3. Care \u2014 consent-first product recommendations\n4. Clean Energy \u2014 harvesting wind and sun on a moving car, honestly measured\n5. Claim Processing \u2014 validation rules that stop bad claims early\n6. Circuit Breaker \u2014 failing fast, from a famous outage\n7. Visual Shipper \u2014 camera-checked shipping\n8. ProLiant Analyzer \u2014 squeezing truth from server power data\nPlus the capstone: Anatomy of an Outage."},
+  {k: ["gaspath", "gas path", "pipeline", "hormuz", "chokepoint", "oil", "energy reserve"], a: "GasPath (Chapter 1): oil and gas reservoirs placed near the countries that consume them, fed by pipelines with intermediate stops \u2014 so a closed strait or threatened sea lane can\u2019t starve a region. In the book\u2019s verified replay of a 90-day Hormuz closure, the corridor delivers 204 million barrels and closes about 20% of the supply gap. It pays as insurance and pipeline tariffs, not as normal-time savings. Estimates: pilot $10\u201316B, five-hub network $55\u201380B, global $170\u2013240B."},
+  {k: ["appliance", "ain", "passport", "warranty", "fridge", "washer"], a: "Appliance Passport and AIN (Chapter 2): every appliance gets a permanent identity \u2014 a 17-character Appliance Identification Number with a check digit, the way cars have VINs \u2014 carrying its warranty, parts, and repair history. The idea grows out of the author\u2019s own 2018 warranty-tracking patent filing at Walmart. Europe\u2019s Digital Product Passport, starting February 18, 2027, is the same idea arriving by law."},
+  {k: ["care", "recommend", "hsa", "health", "consent", "grocery"], a: "Care (Chapter 3): a recommendation system with strict consent rules \u2014 consent renewed every time, health data used only at the moment of a recommendation, withdrawal falls back to purchase-pattern-only suggestions, and no promotion, ever. It also carries the HSA alert: if a customer has a health savings account and their basket holds commonly eligible items, the system reminds them to use the benefit."},
+  {k: ["clean energy", "solar", "wind", "car energy", "electric car", "harvest"], a: "Clean Energy (Chapter 4): can a moving car harvest enough wind and sun to matter? The working model\u2019s honest answer is no at highway speed \u2014 1.27 kW harvested against a 2.05 kW drag penalty, a net \u2212780 W at 90 km/h cruise. The chapter publishes the negative result anyway; that\u2019s the book\u2019s rule. (Those are model outputs, labelled as such.)"},
+  {k: ["claim", "insurance claim", "change healthcare", "denial"], a: "Claim Processing (Chapter 5): a catalogue of ten validation rules (R1\u2013R10) that catch bad healthcare claims before they enter the pipe \u2014 tested live on 40 sample claims in the demo. Its case study is the 2024 Change Healthcare attack, the largest healthcare data breach on record. For the record: the author left Change Healthcare in June 2022, well before that attack."},
+  {k: ["circuit breaker", "crowdstrike", "outage pattern", "fail fast"], a: "Circuit Breaker (Chapter 6): the pattern that stops a failing service from taking everything down with it \u2014 and its limits. The case study is the CrowdStrike outage of July 19, 2024 (8.5 million Windows devices). The book is honest about the boundary: a service-call breaker would not have stopped that kernel-level crash."},
+  {k: ["visual shipper", "shipper", "shipping", "camera check"], a: "Visual Shipper (Chapter 7): cameras verify what\u2019s actually in the box before it ships \u2014 catching wrong items and short shipments at the dock door instead of at the customer\u2019s door."},
+  {k: ["proliant", "server", "power peg", "analyzer", "analyse"], a: "ProLiant Analyzer (Chapter 8): the oldest idea in the book, from the author\u2019s 2010 blog \u2014 reading server power and performance data to find the machines lying about their health, years before \u2018observability\u2019 was a word anyone used."},
+  {k: ["capstone", "anatomy of an outage", "exchange", "microsoft outage"], a: "The capstone, Anatomy of an Outage, is new in Edition 2.0: the Microsoft Exchange Online incident of November 12, 2026 (23 hours 50 minutes) taken apart piece by piece, then scored against all eight of the book\u2019s patterns \u2014 which ones would have helped, which only partly, and which don\u2019t reach it at all."},
+  {k: ["price", "cost", "how much", "kindle price", "paperback price"], a: "Prices: Edition 1.0 \u2014 Kindle $14.00, paperback $18.68, available now. Edition 2.0 (releases February 12, 2027) \u2014 Kindle pre-order $12.99, paperback $59.99, hardcover $69.99. The Edition 2.0 print prices reflect a 479-page full-colour book."},
+  {k: ["buy", "where to buy", "order", "amazon", "purchase"], a: "You can buy Edition 1.0 on Amazon today (Kindle and paperback), and pre-order the Edition 2.0 Kindle there now \u2014 print editions of 2.0 open on February 12, 2027. The Book tab on this page has all the buttons in one place."},
+  {k: ["india", "amazon.in", "indian"], a: "For readers in India: the Kindle edition is available on Amazon.in. The paperback can be ordered from Amazon.com with international shipping, and the IngramSpark edition also reaches Indian retailers and libraries through global distribution."},
+  {k: ["edition 2", "v2", "new in", "difference", "different", "second edition", "479"], a: "Edition 2.0 (479 pages, February 12, 2027) rebuilds every chapter with 2025\u201326 case studies, stress tests, and honest cost sheets, and adds the capstone \u2018Anatomy of an Outage,\u2019 a failure-and-fix register, and developer-session appendices. Edition 1.0 (129 pages) remains on sale as the original, tighter telling."},
+  {k: ["author", "who wrote", "who is bala", "about bala", "natarajan"], a: "Bala Natarajan is a Senior Technical Architect based in Bentonville, Arkansas, with thirty years in enterprise software \u2014 Walmart, Change Healthcare, and now Walmart again from December 2026. He holds a granted US patent and writes from systems he has actually run."},
+  {k: ["patent", "inventor", "invention"], a: "His granted patent is US 10,984,184 B2, \u2018Maintenance of a metafile using spreadsheet software\u2019 (2021, sole inventor, from his Change Healthcare years). Two earlier Walmart filings \u2014 dynamic delivery and warranty tracking \u2014 are the seeds of the GasPath and Appliance Passport chapters."},
+  {k: ["model", "demo", "working model", "try", "qr"], a: "Every chapter ships with a working model you can run \u2014 the Models tab on this page links the live demos, and the printed book carries QR codes to each one. Edition 2.0\u2019s models open at the February 2027 release."},
+  {k: ["film", "movie", "video", "watch", "youtube"], a: "Every chapter also has a short film \u2014 narration, scenes, and the model in motion. Edition 1.0\u2019s films are on the Watch tab now; all ten Edition 2.0 films premiere on YouTube on February 12, 2027."},
+  {k: ["ai", "artificial intelligence", "written by", "chatgpt"], a: "Disclosed plainly in the book itself: the ideas, the career record, and the final text decisions are the author\u2019s; research, working models, demos, and illustrations were AI-assisted under his direction. The v2 copyright page says exactly that."},
+  {k: ["review", "rating", "feedback frontier", "readers favorite"], a: "Edition 2.0\u2019s first published assessment is from FeedbackFrontier (an AI editorial review): \u2018Its strongest organizing principle is the insistence that an idea should face operational constraints, not merely sound persuasive.\u2019 A Readers\u2019 Favorite review is in their queue. Reader reviews will join them on the Book tab as they arrive."},
+  {k: ["release", "when", "february", "launch", "date"], a: "Edition 2.0 releases February 12, 2027 \u2014 Kindle, paperback, and hardcover the same day, with all ten Edition 2.0 films premiering on YouTube. Edition 1.0 is available now."},
+  {k: ["contact", "email", "reach", "linkedin"], a: "The Connect tab on this page links his LinkedIn, GitHub, and book code. LinkedIn is the fastest way to reach him."}
+];
+const ASK_CHIPS = ["What is this book about?", "What's new in Edition 2.0?", "What does GasPath cost to build?", "Which chapter is the outage one?", "Prices & formats", "How do I buy it in India?"];
+const ASK_GREETING = "Hello \u2014 I\u2019m the book\u2019s Q&A helper. Ask me about any chapter, the honest numbers, prices, or the author. My answers come word-for-word from notes written out of the book itself.";
+const ASK_FALLBACK = "That one\u2019s not in my notes yet. Try asking about a chapter \u2014 GasPath, Care, Clean Energy, the outage capstone \u2014 or about prices, formats, or the author.";
+function askAnswer(q) {
+  const t = String(q).toLowerCase();
+  let best = 0;
+  let ans = ASK_FALLBACK;
+  ASK_BANK.forEach(e => {
+    let s = 0;
+    e.k.forEach(kw => {
+      if (t.indexOf(kw) >= 0) s += kw.length;
+    });
+    if (s > best) {
+      best = s;
+      ans = e.a;
+    }
+  });
+  return ans;
+}
+function AskWidget() {
+  const [open, setOpen] = React.useState(false);
+  const [msgs, setMsgs] = React.useState(() => [{
+    who: "bot",
+    text: ASK_GREETING
+  }]);
+  const [draft, setDraft] = React.useState("");
+  const listRef = React.useRef(null);
+  React.useEffect(() => {
+    const el = listRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [msgs, open]);
+  const ask = q => {
+    const text = String(q || "").trim();
+    if (!text) return;
+    setMsgs(m => m.concat([{
+      who: "user",
+      text: text
+    }, {
+      who: "bot",
+      text: askAnswer(text)
+    }]));
+    setDraft("");
+  };
+  return React.createElement(React.Fragment, null, open ? React.createElement("div", {
+    className: "askpanel",
+    role: "dialog",
+    "aria-label": "Ask about the book"
+  }, React.createElement("div", {
+    className: "askhead"
+  }, React.createElement("div", {
+    className: "asktitles"
+  }, React.createElement("div", {
+    className: "asktitle"
+  }, "Ask about the book"), React.createElement("div", {
+    className: "asksub"
+  }, "Answers written from the book itself \u2014 ask about a chapter, the numbers, prices, or the author.")), React.createElement("button", {
+    type: "button",
+    className: "askx",
+    "aria-label": "Close chat",
+    onClick: () => setOpen(false)
+  }, "\u00D7")), React.createElement("div", {
+    className: "askmsgs",
+    ref: listRef
+  }, msgs.map((m, i) => React.createElement("div", {
+    key: i,
+    className: "askm " + m.who
+  }, m.text))), React.createElement("div", {
+    className: "askchips"
+  }, ASK_CHIPS.map((c, i) => React.createElement("button", {
+    key: i,
+    type: "button",
+    className: "askchip",
+    onClick: () => ask(c)
+  }, c))), React.createElement("div", {
+    className: "askin"
+  }, React.createElement("input", {
+    type: "text",
+    value: draft,
+    placeholder: "Ask about a chapter, price, format\u2026",
+    "aria-label": "Ask a question about the book",
+    onChange: e => setDraft(e.target.value),
+    onKeyDown: e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        ask(draft);
+      }
+    }
+  }), React.createElement("button", {
+    type: "button",
+    className: "askbtn",
+    onClick: () => ask(draft)
+  }, "Ask"))) : null, React.createElement("button", {
+    type: "button",
+    className: "askfab",
+    "aria-expanded": open,
+    "aria-label": "Ask about the book",
+    onClick: () => setOpen(o => !o)
+  }, React.createElement("svg", {
+    className: "askic",
+    viewBox: "0 0 24 24",
+    "aria-hidden": "true"
+  }, React.createElement("path", {
+    d: "M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z",
+    fill: "currentColor"
+  })), "Ask the book"));
+}
+
 function ReviewsSection() {
   return React.createElement(React.Fragment, null, React.createElement("h3", null, "Reviews"), React.createElement("blockquote", {
     className: "review"
@@ -1563,7 +1715,7 @@ function App() {
     id: "connect",
     title: "Connect",
     items: CONNECT
-  }), /*#__PURE__*/React.createElement(ShareBar, null), /*#__PURE__*/React.createElement(InquiryLine, null)), /*#__PURE__*/React.createElement(Footer, null)));
+  }), /*#__PURE__*/React.createElement(ShareBar, null), /*#__PURE__*/React.createElement(InquiryLine, null)), /*#__PURE__*/React.createElement(Footer, null)), /*#__PURE__*/React.createElement(AskWidget, null));
 }
 createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));
 </script>
