@@ -264,6 +264,23 @@
   html.bars-hidden nav.navi { transform:translateY(calc(-100% - 14px)); }
   html.bars-hidden .tabs { transform:translateY(calc(-100% - var(--navh) - 10px)); }
   @media (prefers-reduced-motion: reduce) { nav.navi, .tabs { transition:none; } }
+
+  /* Chapter Shorts row (Bala, Dec 10, 2026): swipeable 9:16 lite-embed
+     cards on Watch 1.0 — thumbnail + play badge, iframe only on tap. */
+  .shortsrow { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 12px; -webkit-overflow-scrolling:touch; }
+  .shortsrow::-webkit-scrollbar { height:8px; }
+  .shortsrow::-webkit-scrollbar-thumb { background:var(--gold); border-radius:4px; }
+  .shortsrow::-webkit-scrollbar-track { background:transparent; }
+  .shortcard { flex:0 0 148px; scroll-snap-align:start; }
+  .shortbtn, .shortframe { position:relative; display:block; width:100%; aspect-ratio:9/16; border-radius:12px; overflow:hidden; background:#000; border:1px solid var(--card-border); padding:0; }
+  .shortbtn { cursor:pointer; font:inherit; }
+  .shortbtn:hover { border-color:var(--gold); }
+  .shortbtn:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+  .shortbtn img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .shortframe iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .shortplay { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:44px; height:44px; border-radius:50%; background:rgba(10,24,38,.62); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; }
+  .shortname { display:block; margin-top:7px; font-weight:700; font-size:.88rem; color:var(--ink); text-align:center; line-height:1.3; }
+  @media (max-width:560px) { .shortcard { flex-basis:34vw; } }
 </style>
 <script>try { document.documentElement.dataset.theme = localStorage.getItem('pbn-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
 window.addEventListener('hashchange', function () {
@@ -894,6 +911,68 @@ function LinkSection({
     item: item
   }))));
 }
+const SHORTS = [{
+  name: 'GasPath',
+  id: 'yvR6O2v48XM'
+}, {
+  name: 'Appliance Passport',
+  id: 'Ozj1yMnBPrU'
+}, {
+  name: 'Care',
+  id: 'wh5rZ_GuNUQ'
+}, {
+  name: 'Clean Energy',
+  id: 'nHdms1hOkR4'
+}, {
+  name: 'Claim Processing',
+  id: 'NjRBl7h8u4M'
+}, {
+  name: 'Circuit Breaker',
+  id: 'R7ULDlQ88IA'
+}, {
+  name: 'Visual Shipper',
+  id: 'IYCiJNhQwNM'
+}, {
+  name: 'ProLiant Analyzer',
+  id: '_euud87gyx8'
+}];
+function ShortsRow() {
+  const [playing, setPlaying] = React.useState(null);
+  return React.createElement(React.Fragment, null, React.createElement("h3", null, "Chapter Shorts \u2014 45 seconds each"), React.createElement("div", {
+    className: "shortsrow"
+  }, SHORTS.map(short => React.createElement("div", {
+    className: "shortcard",
+    key: short.id
+  }, playing === short.id ? React.createElement("div", {
+    className: "shortframe"
+  }, React.createElement("iframe", {
+    src: "https://www.youtube.com/embed/" + short.id + "?autoplay=1&rel=0",
+    title: short.name + " \u2014 chapter Short",
+    allow: "accelerometer; autoplay; encrypted-media; picture-in-picture",
+    allowFullScreen: true
+  })) : React.createElement("button", {
+    type: "button",
+    className: "shortbtn",
+    "aria-label": "Play the " + short.name + " Short",
+    onClick: () => setPlaying(short.id)
+  }, React.createElement("img", {
+    src: "https://i.ytimg.com/vi/" + short.id + "/hqdefault.jpg",
+    alt: "",
+    loading: "lazy"
+  }), React.createElement("span", {
+    className: "shortplay",
+    "aria-hidden": "true"
+  }, React.createElement("svg", {
+    width: 18,
+    height: 18,
+    viewBox: "0 0 24 24",
+    fill: "#ffffff"
+  }, React.createElement("path", {
+    d: "M8 5v14l11-7z"
+  })))), React.createElement("span", {
+    className: "shortname"
+  }, short.name)))));
+}
 function SubscribeButton() {
   return React.createElement("div", null, React.createElement("div", {
     className: "buy",
@@ -944,7 +1023,7 @@ function WatchSection() {
   }, WATCH.map(item => React.createElement(LinkCard, {
     key: item.title,
     item: item
-  }))), React.createElement(SubscribeButton, null)) : React.createElement("div", {
+  }))), React.createElement(ShortsRow, null), React.createElement(SubscribeButton, null)) : React.createElement("div", {
     className: "soonpanel"
   }, React.createElement("p", {
     className: "big"
