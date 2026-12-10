@@ -256,6 +256,14 @@
   footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:34px; line-height:1.7; }
   @media (max-width:560px) { .buy { justify-content:center; } .links a, .chips a, .chips .card { flex-basis:78vw; } }
   @media (max-width:560px) { .tabs { flex-wrap:nowrap; gap:0; } .tabs .tab { flex:1 1 0; min-width:0; padding:9px 3px; font-size:.86rem; white-space:nowrap; text-align:center; } }
+
+  /* Hide-and-show floating bars (Bala, Dec 10, 2026): nav bar + tab row
+     slide away together on scroll down, return on scroll up. The script at
+     the end of <body> toggles html.bars-hidden. */
+  nav.navi, .tabs { transition:transform .25s ease; }
+  html.bars-hidden nav.navi { transform:translateY(calc(-100% - 14px)); }
+  html.bars-hidden .tabs { transform:translateY(calc(-100% - var(--navh) - 10px)); }
+  @media (prefers-reduced-motion: reduce) { nav.navi, .tabs { transition:none; } }
 </style>
 <script>try { document.documentElement.dataset.theme = localStorage.getItem('pbn-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
 window.addEventListener('hashchange', function () {
@@ -1927,6 +1935,48 @@ function App() {
   }), /*#__PURE__*/React.createElement(ShareBar, null), /*#__PURE__*/React.createElement(InquiryLine, null)), /*#__PURE__*/React.createElement(Footer, null)), /*#__PURE__*/React.createElement(AskWidget, null));
 }
 createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));
+</script>
+<script>
+/* Hide-and-show floating bars: hide nav bar + tab row on scroll down,
+   show on scroll up or near the top. Never hide while a nav dropdown is
+   open or focus is inside the bars. */
+(function () {
+  var root = document.documentElement;
+  var anchorY = window.scrollY || 0;
+  var ticking = false;
+  function menuOpen() {
+    if (document.querySelector('nav.navi .menu.open, nav.navi .sub.open')) return true;
+    var nav = document.querySelector('nav.navi');
+    if (!nav) return false;
+    try { if (nav.matches(':hover') || nav.matches(':focus-within')) return true; } catch (e) {}
+    return false;
+  }
+  function focusInBars() {
+    var a = document.activeElement;
+    return !!(a && a.closest && a.closest('nav.navi, .tabs'));
+  }
+  function update() {
+    ticking = false;
+    var y = window.scrollY || 0;
+    if (y <= 120) { root.classList.remove('bars-hidden'); anchorY = y; return; }
+    if (y - anchorY > 6) {           /* scrolling down */
+      if (!menuOpen() && !focusInBars()) root.classList.add('bars-hidden');
+      anchorY = y;
+    } else if (anchorY - y > 6) {    /* scrolling up */
+      root.classList.remove('bars-hidden');
+      anchorY = y;
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }, { passive: true });
+  document.addEventListener('focusin', function (e) {
+    if (e.target && e.target.closest && e.target.closest('nav.navi, .tabs')) {
+      root.classList.remove('bars-hidden');
+      anchorY = window.scrollY || 0;
+    }
+  });
+})();
 </script>
 </body>
 </html>
