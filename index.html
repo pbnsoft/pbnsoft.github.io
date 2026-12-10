@@ -315,6 +315,20 @@ const WATCH = [{
   desc: 'Eight films, one per idea — binge the whole book, in order',
   icon: 'playlist'
 }, {
+  cls: 'c1',
+  href: 'https://www.youtube.com/@moviebasedonbooks/shorts',
+  title: 'Chapter Shorts — 45 seconds each',
+  desc: 'One chapter in 45 seconds — eight quick tastes of the book',
+  icon: 'youtube',
+  blank: true
+}, {
+  cls: 'c2',
+  href: 'https://www.youtube.com/@moviebasedonbooks/podcasts',
+  title: 'The Chapter Films podcast',
+  desc: 'The chapter films as a podcast — watch or listen in book order',
+  icon: 'playlist',
+  blank: true
+}, {
   cls: 'c2',
   href: 'https://www.youtube.com/playlist?list=PLCYVFuEIvJ4g',
   title: 'Edition 2.0 films — playlist',
@@ -807,7 +821,9 @@ function LinkCard({
 }) {
   return /*#__PURE__*/React.createElement("a", {
     href: item.href,
-    className: item.cls + (item.img ? " hasimg" : "")
+    className: item.cls + (item.img ? " hasimg" : ""),
+    target: item.blank ? "_blank" : undefined,
+    rel: item.blank ? "noopener" : undefined
   }, item.img ? /*#__PURE__*/React.createElement("img", {
     className: "cardimg" + (item.fit === 'contain' ? " contain" : "") + (item.pos === 'top' ? " top" : ""),
     src: item.img,
@@ -839,6 +855,20 @@ function LinkSection({
     item: item
   }))));
 }
+function SubscribeButton() {
+  return React.createElement("div", {
+    className: "buy",
+    style: {
+      justifyContent: "center",
+      marginTop: 14
+    }
+  }, React.createElement("a", {
+    className: "gold",
+    href: "https://www.youtube.com/@moviebasedonbooks?sub_confirmation=1",
+    target: "_blank",
+    rel: "noopener"
+  }, "Subscribe on YouTube"));
+}
 function WatchSection() {
   const [ed, setEd] = React.useState('1.0');
   return React.createElement(React.Fragment, null, React.createElement("h3", {
@@ -859,7 +889,7 @@ function WatchSection() {
   }, WATCH.map(item => React.createElement(LinkCard, {
     key: item.title,
     item: item
-  })))) : React.createElement("div", {
+  }))), React.createElement(SubscribeButton, null)) : React.createElement("div", {
     className: "soonpanel"
   }, React.createElement("p", {
     className: "big"
@@ -1839,7 +1869,7 @@ function App() {
     setTab: setTab
   }), tab === "book" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(BookPanel, {
     only: only
-  }), /*#__PURE__*/React.createElement(InsideSection, null), /*#__PURE__*/React.createElement(VoteStrip, null), /*#__PURE__*/React.createElement(ReviewsSection, null)), tab === "models" && /*#__PURE__*/React.createElement(ModelsSection, null), tab === "watch" && /*#__PURE__*/React.createElement(WatchSection, null), tab === "about" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(AboutSection, null), /*#__PURE__*/React.createElement(LinkSection, {
+  }), /*#__PURE__*/React.createElement(InsideSection, null), /*#__PURE__*/React.createElement(VoteStrip, null), /*#__PURE__*/React.createElement(ReviewsSection, null), /*#__PURE__*/React.createElement(SubscribeButton, null)), tab === "models" && /*#__PURE__*/React.createElement(ModelsSection, null), tab === "watch" && /*#__PURE__*/React.createElement(WatchSection, null), tab === "about" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(AboutSection, null), /*#__PURE__*/React.createElement(LinkSection, {
     id: "articles",
     title: "Articles",
     items: ARTICLES
