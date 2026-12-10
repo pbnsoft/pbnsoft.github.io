@@ -1,1 +1,79 @@
-{"latest":[{"date":"2026-12-10","tag":"Film","title":"New video: Ideas That Refused to Die — Clean Energy in 45 Seconds #Shorts","link":"https://www.youtube.com/shorts/nHdms1hOkR4"},{"date":"2026-12-10","tag":"Film","title":"New video: Ideas That Refused to Die — Care in 45 Seconds #Shorts","link":"https://www.youtube.com/shorts/wh5rZ_GuNUQ"},{"date":"2026-12-10","tag":"Film","title":"New video: Ideas That Refused to Die — Appliance Passport in 45 Seconds #Shorts","link":"https://www.youtube.com/shorts/Ozj1yMnBPrU"},{"date":"2026-12-10","tag":"Film","title":"New video: Ideas That Refused to Die — Appliance Passport in 45 Seconds #Shorts","link":"https://www.youtube.com/shorts/yvR6O2v48XM"},{"date":"2026-12-08","tag":"Book","title":"Edition 2.0 final files are in KDP review — Kindle, paperback and hardcover all release February 12, 2027"},{"date":"2026-12-07","tag":"This page","title":"New on this page: the reader poll — which chapter sounds most interesting?"},{"date":"2026-12-06","tag":"Film","title":"Saturday film series: Care (Chapter 3) posted on LinkedIn"},{"date":"2026-11-30","tag":"Film","title":"New video: Ideas That Refused to Die — Edition 2.0","link":"https://www.youtube.com/watch?v=YjiKSLyQf4w"}],"upcoming":[{"date":"2026-12-12","tag":"Film","title":"Saturday film: Clean Energy (Chapter 4) on LinkedIn"},{"date":"2027-01-31","link":"https://youtu.be/0kHjdrtlgbc","tag":"Film","title":"Ideas That Refused to Die — the complete Edition 1.0 film premieres on YouTube"},{"date":"2027-02-12","link":"https://www.amazon.com/dp/B0HTKRPLG8","tag":"Release","title":"Ideas That Refused to Die — Edition 2.0 releases: Kindle, paperback and hardcover"},{"date":"2027-02-12","link":"https://www.youtube.com/playlist?list=PLCYVFuEIvJ4g","tag":"Film","title":"All ten Edition 2.0 films premiere on YouTube"},{"date":"2027-02-13","tag":"Film","title":"Edition 2.0 Saturday series begins on LinkedIn with GasPath (Chapter 1)"}]}
+{
+  "latest": [
+    {
+      "date": "2026-12-10",
+      "tag": "Film",
+      "title": "New video: Ideas That Refused to Die — Clean Energy in 45 Seconds #Shorts",
+      "link": "https://www.youtube.com/shorts/nHdms1hOkR4"
+    },
+    {
+      "date": "2026-12-10",
+      "tag": "Film",
+      "title": "New video: Ideas That Refused to Die — Care in 45 Seconds #Shorts",
+      "link": "https://www.youtube.com/shorts/wh5rZ_GuNUQ"
+    },
+    {
+      "date": "2026-12-10",
+      "tag": "Film",
+      "title": "New video: Ideas That Refused to Die — Appliance Passport in 45 Seconds #Shorts",
+      "link": "https://www.youtube.com/shorts/Ozj1yMnBPrU"
+    },
+    {
+      "date": "2026-12-10",
+      "tag": "Film",
+      "title": "New video: Ideas That Refused to Die — GasPath in 45 Seconds #Shorts",
+      "link": "https://www.youtube.com/shorts/yvR6O2v48XM"
+    },
+    {
+      "date": "2026-12-08",
+      "tag": "Book",
+      "title": "Edition 2.0 final files are in KDP review — Kindle, paperback and hardcover all release February 12, 2027"
+    },
+    {
+      "date": "2026-12-07",
+      "tag": "This page",
+      "title": "New on this page: the reader poll — which chapter sounds most interesting?"
+    },
+    {
+      "date": "2026-12-06",
+      "tag": "Film",
+      "title": "Saturday film series: Care (Chapter 3) posted on LinkedIn"
+    },
+    {
+      "date": "2026-11-30",
+      "tag": "Film",
+      "title": "New video: Ideas That Refused to Die — Edition 2.0",
+      "link": "https://www.youtube.com/watch?v=YjiKSLyQf4w"
+    }
+  ],
+  "upcoming": [
+    {
+      "date": "2026-12-12",
+      "tag": "Film",
+      "title": "Saturday film: Clean Energy (Chapter 4) on LinkedIn"
+    },
+    {
+      "date": "2027-01-31",
+      "link": "https://youtu.be/0kHjdrtlgbc",
+      "tag": "Film",
+      "title": "Ideas That Refused to Die — the complete Edition 1.0 film premieres on YouTube"
+    },
+    {
+      "date": "2027-02-12",
+      "link": "https://www.amazon.com/dp/B0HTKRPLG8",
+      "tag": "Release",
+      "title": "Ideas That Refused to Die — Edition 2.0 releases: Kindle, paperback and hardcover"
+    },
+    {
+      "date": "2027-02-12",
+      "link": "https://www.youtube.com/playlist?list=PLCYVFuEIvJ4g",
+      "tag": "Film",
+      "title": "All ten Edition 2.0 films premiere on YouTube"
+    },
+    {
+      "date": "2027-02-13",
+      "tag": "Film",
+      "title": "Edition 2.0 Saturday series begins on LinkedIn with GasPath (Chapter 1)"
+    }
+  ]
+}
