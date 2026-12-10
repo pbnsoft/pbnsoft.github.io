@@ -33,7 +33,7 @@
 <meta name="description" content="Bala Natarajan — author of Ideas That Refused to Die (Editions 1.0 and 2.0), Senior Technical Architect and patented inventor. Book, films, code, and patent.">
 <style>
   :root { --ink:#e9eef5; --muted:#a7b6c8; --gold:#d4af37; --card:#12283f; --bg:#0a1826; --navy:#0b2a4a; --head:#f0d47a; --card-border:#23405e; --btn:#1f4e79; --ic-bg:#1b3a57; --soon-border:#33506f; --menu-bg:#12283f; --menu-hover:#1b3a57; }
-  html[data-theme="light"] { --ink:#1c2430; --muted:#5b6572; --gold:#b8860b; --card:#fffdf7; --bg:#f6f4ee; --head:#0b2a4a; --card-border:#e4ddcb; --btn:#0b2a4a; --ic-bg:#f1ede1; --soon-border:#c9c2ab; --menu-bg:#ffffff; --menu-hover:#eef3f9; }
+  html[data-theme="light"] { --ink:#1c2430; --muted:#5b6572; --gold:#b8860b; --card:#fffdf7; --bg:#f6f4ee; --head:#0b2a4a; --card-border:#e4ddcb; --btn:#0b2a4a; --ic-bg:#f1ede1; --soon-border:#c9c2ab; --menu-bg:#d9dce1; --menu-hover:#c7ccd4; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--ink); font-size:16px; }
   h1, .book h2, .stats .n { font-family:'Fraunces',Georgia,serif; }
@@ -239,6 +239,15 @@
   nav.navi .drop .sub:hover .fly, nav.navi .drop .sub:focus-within .fly, nav.navi .drop .sub.open .fly { display:block; }
   nav.navi .menu:last-child .drop { left:auto; right:0; }
   nav.navi .menu:last-child .fly { left:auto; right:100%; }
+  html[data-theme="light"] nav.navi { background:#d9dce1; box-shadow:0 2px 10px rgba(28,36,48,.14); }
+  html[data-theme="light"] nav.navi a { color:var(--ink); }
+  html[data-theme="light"] nav.navi a:hover { color:#7c5a07; }
+  html[data-theme="light"] nav.navi .navic { color:#7c5a07; }
+  html[data-theme="light"] nav.navi .themebtn { border-color:#6e7681; color:var(--ink); }
+  html[data-theme="light"] nav.navi .themebtn:hover { border-color:#7c5a07; color:#7c5a07; }
+  html[data-theme="light"] nav.navi .drop, html[data-theme="light"] nav.navi .drop .fly { border-color:#b4bac3; }
+  html[data-theme="light"] nav.navi .drop a:hover, html[data-theme="light"] nav.navi .drop .sub:hover { color:var(--head); }
+  html[data-theme="light"] nav.navi .drop small { color:#454e59; }
   @media (max-width:560px) { nav.navi .drop .fly { position:static; box-shadow:none; border:none; min-width:0; padding:2px 0 2px 14px; background:transparent; } }
   @media (max-width:560px) { nav.navi .bar { gap:13px; padding:11px 14px; position:relative; } nav.navi a { font-size:.86rem; } nav.navi .menu { position:static; } nav.navi .drop { min-width:0; left:8px; right:8px; } nav.navi .drop a > span, nav.navi .drop .sub > span { min-width:0; } }
   @media (max-width:560px) { html, body { overflow-x:hidden; overflow-x:clip; } .askfab { max-width:calc(100vw - 32px); } }
