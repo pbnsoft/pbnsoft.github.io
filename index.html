@@ -646,6 +646,29 @@ function Navigator() {
       localStorage.setItem('pbn-theme', next);
     } catch (e) {}
   };
+  React.useEffect(() => {
+    const closeMenus = () => {
+      document.querySelectorAll('nav.navi .menu.open, nav.navi .sub.open').forEach(x => x.classList.remove('open'));
+    };
+    const onPointer = e => {
+      if (!e.target.closest || !e.target.closest('nav.navi .menu')) closeMenus();
+    };
+    const onKey = e => {
+      if (e.key === 'Escape') {
+        closeMenus();
+        const ae = document.activeElement;
+        if (ae && ae.closest && ae.closest('nav.navi')) ae.blur();
+      }
+    };
+    document.addEventListener('click', onPointer);
+    document.addEventListener('touchstart', onPointer, { passive: true });
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('click', onPointer);
+      document.removeEventListener('touchstart', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, []);
   return React.createElement("nav", {
     className: "navi"
   }, React.createElement("div", {
@@ -661,7 +684,7 @@ function Navigator() {
       const menu = e.currentTarget.parentElement;
       if (window.matchMedia('(hover: none)').matches && !menu.classList.contains('open')) {
         e.preventDefault();
-        document.querySelectorAll('nav.navi .menu.open').forEach(x => x.classList.remove('open'));
+        document.querySelectorAll('nav.navi .menu.open, nav.navi .sub.open').forEach(x => x.classList.remove('open'));
         menu.classList.add('open');
       }
     }
@@ -671,7 +694,10 @@ function Navigator() {
   }), React.createElement("span", {
     className: "caret"
   }, "\u25BE")), React.createElement("span", {
-    className: "drop"
+    className: "drop",
+    onClick: e => {
+      if (e.target.closest('a')) e.currentTarget.closest('.menu').classList.remove('open');
+    }
   }, React.createElement("a", {
     href: "https://pbnsoft.github.io/"
   }, React.createElement(NavIcon, {
@@ -693,7 +719,7 @@ function Navigator() {
       const menu = e.currentTarget.parentElement;
       if (window.matchMedia('(hover: none)').matches && !menu.classList.contains('open')) {
         e.preventDefault();
-        document.querySelectorAll('nav.navi .menu.open').forEach(x => x.classList.remove('open'));
+        document.querySelectorAll('nav.navi .menu.open, nav.navi .sub.open').forEach(x => x.classList.remove('open'));
         menu.classList.add('open');
       }
     }
