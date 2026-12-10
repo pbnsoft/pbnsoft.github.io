@@ -241,7 +241,8 @@
   nav.navi .menu:last-child .fly { left:auto; right:100%; }
   @media (max-width:560px) { nav.navi .drop .fly { position:static; box-shadow:none; border:none; min-width:0; padding:2px 0 2px 14px; background:transparent; } }
   @media (max-width:560px) { nav.navi .bar { gap:13px; padding:11px 14px; position:relative; } nav.navi a { font-size:.86rem; } nav.navi .menu { position:static; } nav.navi .drop { min-width:0; left:8px; right:8px; } nav.navi .drop a > span, nav.navi .drop .sub > span { min-width:0; } }
-  html { scroll-behavior:smooth; }
+  @media (max-width:560px) { html, body { overflow-x:hidden; overflow-x:clip; } .askfab { max-width:calc(100vw - 32px); } }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
   section, h3, .ed { scroll-margin-top:64px; }
   footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:34px; line-height:1.7; }
   @media (max-width:560px) { .buy { justify-content:center; } .links a, .chips a, .chips .card { flex-basis:78vw; } }
