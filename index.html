@@ -760,30 +760,26 @@ function EditionCard({
   }, f.label))));
 }
 function SignupLine() {
-  return /*#__PURE__*/React.createElement("div", {
-    className: "signup"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "t"
-  }, "Get one email when Edition 2.0 releases \u2014 February 12, 2027. Nothing else, ever."), /*#__PURE__*/React.createElement("form", {
-    action: "https://formsubmit.co/booksbybn@gmail.com",
-    method: "POST"
-  }, /*#__PURE__*/React.createElement("input", {
-    type: "email",
-    name: "email",
-    required: true,
-    placeholder: "Your email for the launch note",
-    "aria-label": "Email address for the Edition 2.0 launch note"
-  }), /*#__PURE__*/React.createElement("input", {
-    type: "hidden",
-    name: "_subject",
-    value: "Edition 2.0 launch-note signup (pbnsoft.github.io)"
-  }), /*#__PURE__*/React.createElement("input", {
-    type: "hidden",
-    name: "_next",
-    value: "https://pbnsoft.github.io/#book"
-  }), /*#__PURE__*/React.createElement("button", {
-    type: "submit"
-  }, "Notify me")));
+  const [state, setState] = React.useState('idle');
+  const submit = e => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    setState('sending');
+    fetch("https://formsubmit.co/ajax/booksbybn@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ email: email, _subject: "Edition 2.0 launch-note signup (pbnsoft.github.io)" })
+    }).then(r => { if (!r.ok) throw new Error(r.status); setState('done'); })
+      .catch(() => setState('error'));
+  };
+  if (state === 'done') return React.createElement("div", { className: "signup" },
+    React.createElement("p", { className: "t" }, "You're on the list \u2014 one email when Edition 2.0 releases, February 12, 2027. Nothing else, ever."));
+  return React.createElement("div", { className: "signup" },
+    React.createElement("p", { className: "t" }, "Get one email when Edition 2.0 releases \u2014 February 12, 2027. Nothing else, ever."),
+    React.createElement("form", { onSubmit: submit },
+      React.createElement("input", { type: "email", name: "email", required: true, placeholder: "Your email for the launch note", "aria-label": "Email address for the Edition 2.0 launch note" }),
+      React.createElement("button", { type: "submit", disabled: state === 'sending' }, state === 'sending' ? "Sending\u2026" : "Notify me")),
+    state === 'error' && React.createElement("p", { className: "t", style: { marginTop: 6 } }, "That didn't go through \u2014 please try again."));
 }
 function BookPanel({
   only
