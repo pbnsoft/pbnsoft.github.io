@@ -150,6 +150,7 @@
   .askpane { display:flex; flex-direction:column; flex:1 1 auto; min-height:0; }
   .askpane.off { display:none; }
   .asksub2 { color:var(--muted); font-size:.8rem; line-height:1.45; padding:10px 14px 0; }
+  .askcount { color:var(--gold); font-size:.78rem; font-weight:700; padding:6px 14px 0; }
   .askpollwrap { flex:1 1 auto; min-height:0; overflow-y:auto; padding:14px; }
   .askpollwrap h3 { margin:0 0 10px; }
   .askmsgs { display:flex; flex-direction:column; gap:9px; flex:1 1 auto; min-height:110px; overflow-y:auto; padding:14px 14px 4px; }
@@ -1560,6 +1561,19 @@ function AskWidget() {
     text: ASK_GREETING
   }]);
   const [draft, setDraft] = React.useState("");
+  const [askCount, setAskCount] = React.useState(null);
+  React.useEffect(() => {
+    if (!open) return;
+    let live = true;
+    fetch('https://abacus.jasoncameron.dev/get/pbnsoft-book-poll/ask-questions').then(r => r.json()).then(j => {
+      if (live && typeof j.value === 'number') setAskCount(j.value);
+    }).catch(() => {
+      if (live) setAskCount(null);
+    });
+    return () => {
+      live = false;
+    };
+  }, [open]);
   const listRef = React.useRef(null);
   React.useEffect(() => {
     const el = listRef.current;
@@ -1598,6 +1612,11 @@ function AskWidget() {
   const ask = q => {
     const text = String(q || "").trim();
     if (!text) return;
+    try {
+      fetch('https://abacus.jasoncameron.dev/hit/pbnsoft-book-poll/ask-questions').then(r => r.json()).then(j => {
+        if (typeof j.value === 'number') setAskCount(j.value);
+      }).catch(() => {});
+    } catch (e) {}
     setMsgs(m => m.concat([{
       who: "user",
       text: text
@@ -1653,7 +1672,9 @@ function AskWidget() {
     className: "askpane" + (ptab === "ask" ? "" : " off")
   }, React.createElement("div", {
     className: "asksub2"
-  }, "Answers written from the book itself \u2014 ask about a chapter, the numbers, prices, or the author."), React.createElement("div", {
+  }, "Answers written from the book itself \u2014 ask about a chapter, the numbers, prices, or the author."), askCount !== null && askCount >= 25 ? React.createElement("div", {
+    className: "askcount"
+  }, askCount.toLocaleString('en-US') + " questions answered") : null, React.createElement("div", {
     className: "askmsgs",
     ref: listRef
   }, msgs.map((m, i) => React.createElement("div", {
