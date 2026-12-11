@@ -280,7 +280,7 @@
   .shortbtn img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
   .shortframe iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
   .shortplay { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:44px; height:44px; border-radius:50%; background:rgba(10,24,38,.62); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; }
-  /* View-count badge (Bala, Dec 10, 2026): shown only at 100+ views,
+  /* View-count badge (Bala, Dec 11, 2026): every Short shows its count,
      counts from views.json, refreshed daily by youtube-performance-watch. */
   .shortviews { position:absolute; left:8px; bottom:8px; padding:2px 8px; border-radius:999px; background:rgba(10,24,38,.78); border:1px solid var(--gold); color:#ffffff; font-size:.72rem; font-weight:700; line-height:1.5; pointer-events:none; }
   .shortname { display:block; margin-top:7px; font-weight:700; font-size:.88rem; color:var(--ink); text-align:center; line-height:1.3; }
@@ -990,7 +990,7 @@ function ShortsRow() {
     fill: "#ffffff"
   }, React.createElement("path", {
     d: "M8 5v14l11-7z"
-  }))), views && typeof views[short.id] === 'number' && views[short.id] >= 100 ? React.createElement("span", {
+  }))), views && typeof views[short.id] === 'number' ? React.createElement("span", {
     className: "shortviews"
   }, fmtViews(views[short.id])) : null), React.createElement("span", {
     className: "shortname"
