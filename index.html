@@ -9,7 +9,9 @@
 <meta property="og:url" content="https://pbnsoft.github.io/">
 <meta property="og:title" content="Bala Natarajan — Ideas That Refused to Die">
 <meta property="og:description" content="Eight ideas, one pattern map — rebuilt with AI agents, working models, and honest numbers. Edition 2.0 arrives February 12, 2027.">
-<meta property="og:image" content="https://pbnsoft.github.io/cover-v2.jpg">
+<meta property="og:image" content="https://pbnsoft.github.io/share-card-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +31,7 @@
   </script>
 <meta name="twitter:title" content="Bala Natarajan — Ideas That Refused to Die">
 <meta name="twitter:description" content="Eight ideas, one pattern map — rebuilt with AI agents, working models, and honest numbers. Edition 2.0 arrives February 12, 2027.">
-<meta name="twitter:image" content="https://pbnsoft.github.io/cover-v2.jpg">
+<meta name="twitter:image" content="https://pbnsoft.github.io/share-card-v2.jpg">
 <meta name="description" content="Bala Natarajan — author of Ideas That Refused to Die (Editions 1.0 and 2.0), Senior Technical Architect and patented inventor. Book, films, code, and patent.">
 <style>
   :root { --navh:58px; --ink:#e9eef5; --muted:#a7b6c8; --gold:#d4af37; --card:#12283f; --bg:#0a1826; --navy:#0b2a4a; --head:#f0d47a; --card-border:#23405e; --btn:#1f4e79; --ic-bg:#1b3a57; --soon-border:#33506f; --menu-bg:#12283f; --menu-hover:#1b3a57; }
@@ -277,6 +279,7 @@
   .shortbtn { cursor:pointer; font:inherit; }
   .shortbtn:hover { border-color:var(--gold); }
   .shortbtn:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:4px; }
   .shortbtn img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
   .shortframe iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
   .shortplay { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:44px; height:44px; border-radius:50%; background:rgba(10,24,38,.62); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; }
@@ -382,6 +385,14 @@ const CONNECT = [{
   pos: 'top',
   desc: 'Career, articles, and the Saturday chapter-film series',
   icon: 'linkedin'
+}, {
+  cls: 'c3',
+  href: 'https://www.amazon.com/author/booksbybala',
+  title: 'Amazon Author Central',
+  img: 'cover-v2.jpg',
+  fit: 'contain',
+  desc: 'Both editions on Amazon — follow the author page for new releases',
+  icon: 'book'
 }, {
   cls: 'c4',
   href: 'https://github.com/pbnsoft',
@@ -1765,14 +1776,23 @@ function AskWidget() {
   })), "Ask \u00B7 Vote"));
 }
 
+/* Reviews strip: add future reviews as entries here (quote, source label,
+   link) — each renders as its own blockquote. Source-labelled always. */
+const REVIEWS = [{
+  quote: "\u201CIts strongest organizing principle is the insistence that an idea should face operational constraints, not merely sound persuasive.\u201D",
+  source: "FeedbackFrontier editorial assessment (AI)",
+  href: "https://www.feedbackfrontier.com/reviews/ideas-that-refused-to-die-50e0",
+  linkText: "Read the full review"
+}];
 function ReviewsSection() {
-  return React.createElement(React.Fragment, null, React.createElement("h3", null, "Reviews"), React.createElement("blockquote", {
-    className: "review"
-  }, "\u201CIts strongest organizing principle is the insistence that an idea should face operational constraints, not merely sound persuasive.\u201D", React.createElement("footer", null, "\u2014 FeedbackFrontier editorial assessment (AI) \u00B7 ", React.createElement("a", {
-    href: "https://www.feedbackfrontier.com/reviews/ideas-that-refused-to-die-50e0",
+  return React.createElement(React.Fragment, null, React.createElement("h3", null, "Reviews"), REVIEWS.map(r => React.createElement("blockquote", {
+    className: "review",
+    key: r.source
+  }, r.quote, React.createElement("footer", null, "\u2014 " + r.source + " \u00B7 ", React.createElement("a", {
+    href: r.href,
     target: "_blank",
     rel: "noopener"
-  }, "Read the full review"))));
+  }, r.linkText)))));
 }
 
 function ShareBar() {
