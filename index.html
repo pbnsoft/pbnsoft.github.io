@@ -1092,7 +1092,7 @@ function VisitorCount() {
     const url = 'https://abacus.jasoncameron.dev/' + (counted ? 'get' : 'hit') + '/pbnsoft-book-poll/visitors';
     fetch(url).then(r => r.json()).then(j => {
       if (typeof j.value === 'number') {
-        setN(j.value);
+        setN(488 + j.value); /* 488 = visitor-badge total before Dec 13, 2026 fix */
         try { localStorage.setItem('pbnVisitorCounted', '1'); } catch (e) {}
       }
     }).catch(() => {});
