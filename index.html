@@ -105,6 +105,7 @@
   .chips a { flex:0 0 252px; scroll-snap-align:start; display:block; background:var(--card); border:1px solid var(--card-border); border-left:5px solid var(--c,#888); border-radius:12px; padding:13px 15px; text-decoration:none; color:var(--ink); box-shadow:0 1px 6px rgba(11,42,74,.05); }
   .chips a:hover { border-color:var(--gold); }
   .chips .ideaimg { width:100%; height:118px; object-fit:cover; border-radius:8px; display:block; margin-bottom:9px; }
+  .chips .ideaimg.shotimg { height:158px; object-position:50% 0%; }
   .chips .t { font-weight:700; display:block; font-size:.97rem; }
   .chips .d { color:var(--muted); font-size:.85rem; line-height:1.4; display:block; margin-top:2px; }
   .chips .go { color:var(--head); font-size:.8rem; display:block; margin-top:6px; }
@@ -1967,47 +1968,47 @@ const MODELS = [{
 
 const MODELS2 = [{
   name: 'GasPath',
-  img: 'idea-gaspath.jpg',
+  img: 'shot-gaspath.jpg',
   color: '#0b6bc7',
   hook: 'The full Edition 2.0 corridor model — reserve hubs, the refined-product tranche, and the Simulate scenario panel'
 }, {
   name: 'Appliance Passport',
-  img: 'idea-appliance.jpg',
+  img: 'shot-appliance-passport.jpg',
   color: '#ea580c',
   hook: 'The passport on its data platform — hybrid storage, one store per kind of data, the AIN as the key in every one'
 }, {
   name: 'Care',
-  img: 'idea-care.jpg',
+  img: 'shot-care.jpg',
   color: '#be185d',
   hook: 'Recommendations under strict consent rules — consent renewed every time, health data held only in the session, no promotion ever'
 }, {
   name: 'Clean Energy',
-  img: 'idea-clean-energy.jpg',
+  img: 'shot-clean-energy.jpg',
   color: '#15803d',
   hook: 'The physics model rebuilt for Edition 2.0 — the honest verdict stands: harvested power still loses to added drag'
 }, {
   name: 'Claim Processing',
-  img: 'idea-claims.jpg',
+  img: 'shot-claim-processing.jpg',
   color: '#7c3aed',
   hook: 'The validation rules running as a working service — the full R1\u2013R10 catalogue over every claim'
 }, {
   name: 'Circuit Breaker',
-  img: 'idea-circuit-breaker.jpg',
+  img: 'shot-circuit-breaker.jpg',
   color: '#ca8a04',
   hook: 'Breakers, bulkheads, and fallbacks as a runnable model — fail a dependency and watch the cascade stop'
 }, {
   name: 'Visual Shipper',
-  img: 'idea-shipper.jpg',
+  img: 'shot-visual-shipper.jpg',
   color: '#7c4a21',
   hook: 'Label and rate self-verification, the carrier-change calendar, and warm-fallback drills'
 }, {
   name: 'ProLiant Analyzer',
-  img: 'idea-proliant.jpg',
+  img: 'shot-proliant-analyzer.jpg',
   color: '#4338ca',
   hook: 'Fleet-health scoring over server telemetry — the whole fleet on one page, worst first'
 }, {
   name: 'Capstone: Anatomy of an Outage',
-  img: 'idea-dev.jpg',
+  img: 'shot-outage-anatomy.jpg',
   color: '#0f766e',
   hook: 'New in Edition 2.0 — all eight patterns scored against the November 12, 2026 Exchange Online outage'
 }];
@@ -2071,7 +2072,7 @@ function ModelsSection() {
       '--c': i.color
     }
   }, React.createElement("img", {
-    className: "ideaimg",
+    className: "ideaimg shotimg",
     src: i.img,
     alt: i.name,
     loading: "lazy"
