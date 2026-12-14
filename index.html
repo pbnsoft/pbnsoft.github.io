@@ -1073,7 +1073,7 @@ function WhatsAppShareButton() {
 }
 /* Greeting movies (Bala, Dec 13, 2026): date-gated in America/Chicago.
    Dec 24-30, 2026 Christmas; Dec 31, 2026-Jan 8, 2027 New Year;
-   Jan 14-17, 2027 Pongal; else hidden. */
+   Jan 13-18, 2027 Pongal; else hidden. */
 function greetingForDate(d) {
   let day;
   try {
@@ -1083,7 +1083,7 @@ function greetingForDate(d) {
   }
   if (day >= '2026-12-24' && day <= '2026-12-30') return { title: 'Merry Christmas 2026', src: 'christmas-greeting-movie.mp4', poster: 'christmas-greeting-poster.jpg' };
   if (day >= '2026-12-31' && day <= '2027-01-08') return { title: 'Happy New Year 2027', src: 'newyear-greeting-movie.mp4', poster: 'newyear-greeting-poster.jpg' };
-  if (day >= '2027-01-14' && day <= '2027-01-17') return { title: 'இனிய பொங்கல் நல்வாழ்த்துகள் — Happy Pongal 2027', src: 'pongal-greeting-movie.mp4', poster: 'pongal-greeting-poster.jpg' };
+  if (day >= '2027-01-13' && day <= '2027-01-18') return { title: 'இனிய பொங்கல் நல்வாழ்த்துகள் — Happy Pongal 2027', src: 'pongal-greeting-movie.mp4', poster: 'pongal-greeting-poster.jpg' };
   return null;
 }
 function GreetingSection() {
