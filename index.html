@@ -979,9 +979,13 @@ function ShortsRow() {
       live = false;
     };
   }, []);
+  // Bala, Dec 15, 2026: arrange Shorts by view count descending.
+  // Sorted from views.json at render; ties keep book order (stable sort),
+  // and before the fetch settles (or if it fails) book order shows.
+  const ordered = views ? SHORTS.slice().sort((a, b) => (views[b.id] || 0) - (views[a.id] || 0)) : SHORTS;
   return React.createElement(React.Fragment, null, React.createElement("h3", null, "Chapter Shorts \u2014 45 seconds each"), React.createElement("div", {
     className: "shortsrow"
-  }, SHORTS.map(short => React.createElement("div", {
+  }, ordered.map(short => React.createElement("div", {
     className: "shortcard",
     key: short.id
   }, playing === short.id ? React.createElement("div", {
