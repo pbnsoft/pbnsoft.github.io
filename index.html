@@ -271,10 +271,10 @@
 
   /* Chapter Shorts row (Bala, Dec 10, 2026): swipeable 9:16 lite-embed
      cards on Watch 1.0 — thumbnail + play badge, iframe only on tap. */
-  .shortsrow { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 12px; -webkit-overflow-scrolling:touch; }
-  .shortsrow::-webkit-scrollbar { height:8px; }
-  .shortsrow::-webkit-scrollbar-thumb { background:var(--gold); border-radius:4px; }
-  .shortsrow::-webkit-scrollbar-track { background:transparent; }
+  .shortsrow, .filmsrow { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 12px; -webkit-overflow-scrolling:touch; }
+  .shortsrow::-webkit-scrollbar, .filmsrow::-webkit-scrollbar { height:8px; }
+  .shortsrow::-webkit-scrollbar-thumb, .filmsrow::-webkit-scrollbar-thumb { background:var(--gold); border-radius:4px; }
+  .shortsrow::-webkit-scrollbar-track, .filmsrow::-webkit-scrollbar-track { background:transparent; }
   .shortcard { flex:0 0 148px; scroll-snap-align:start; }
   .shortbtn, .shortframe { position:relative; display:block; width:100%; aspect-ratio:9/16; border-radius:12px; overflow:hidden; background:#000; border:1px solid var(--card-border); padding:0; }
   .shortbtn { cursor:pointer; font:inherit; }
@@ -289,6 +289,11 @@
   .shortviews { position:absolute; left:8px; bottom:8px; padding:2px 8px; border-radius:999px; background:rgba(10,24,38,.78); border:1px solid var(--gold); color:#ffffff; font-size:.72rem; font-weight:700; line-height:1.5; pointer-events:none; }
   .shortname { display:block; margin-top:7px; font-weight:700; font-size:.88rem; color:var(--ink); text-align:center; line-height:1.3; }
   @media (max-width:560px) { .shortcard { flex-basis:34vw; } }
+  /* Chapter Films row (Bala, Dec 15, 2026): same lite-embed pattern as
+     Shorts, 16:9 cards, arranged by view count descending. */
+  .filmcard { flex:0 0 260px; }
+  .filmbtn, .filmframe { aspect-ratio:16/9; }
+  @media (max-width:560px) { .filmcard { flex-basis:72vw; } }
 </style>
 <script>try { document.documentElement.dataset.theme = localStorage.getItem('pbn-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
 window.addEventListener('hashchange', function () {
@@ -960,13 +965,37 @@ const SHORTS = [{
   name: 'ProLiant Analyzer',
   id: '_euud87gyx8'
 }];
+const FILMS = [{
+  name: 'GasPath',
+  id: 'svolAochcdI'
+}, {
+  name: 'Appliance Passport',
+  id: 'KCmeY9njUaw'
+}, {
+  name: 'Care',
+  id: 'XexqX67c2TA'
+}, {
+  name: 'Clean Energy',
+  id: '23RK_acwRCE'
+}, {
+  name: 'Claim Processing',
+  id: 'lq26sVrYzFo'
+}, {
+  name: 'Circuit Breaker',
+  id: 'LTPMXgtHTEI'
+}, {
+  name: 'Visual Shipper',
+  id: 'KphbQagXgkg'
+}, {
+  name: 'ProLiant Analyzer',
+  id: 'JVW4qpAZ_VE'
+}];
 function fmtViews(n) {
   if (n >= 1000000) return Math.round(n / 100000) / 10 + "M views";
   if (n >= 10000) return Math.round(n / 1000) + "K views";
   return n.toLocaleString("en-US") + " views";
 }
-function ShortsRow() {
-  const [playing, setPlaying] = React.useState(null);
+function useViews() {
   const [views, setViews] = React.useState(null);
   React.useEffect(() => {
     if (typeof fetch !== 'function') return;
@@ -979,6 +1008,27 @@ function ShortsRow() {
       live = false;
     };
   }, []);
+  return views;
+}
+/* Bala, Dec 15, 2026: chapter lists arranged by view count descending.
+   A chapter's views = its Short + its film from views.json. Lists are
+   in book order; ties keep book order (stable sort), capstone (index 8,
+   no Edition 1.0 video) counts 0, and before the fetch settles (or if
+   it fails) book order shows. Edition 2.0 lists keep book order — those
+   films/models are unreleased, so no views apply yet. */
+function chapterViews(views, idx) {
+  if (!views || idx >= SHORTS.length) return 0;
+  return (views[SHORTS[idx].id] || 0) + (views[FILMS[idx].id] || 0);
+}
+function orderedByChapterViews(list, views) {
+  if (!views) return list;
+  return list.map((item, idx) => ({ item, idx }))
+    .sort((a, b) => chapterViews(views, b.idx) - chapterViews(views, a.idx))
+    .map(x => x.item);
+}
+function ShortsRow() {
+  const [playing, setPlaying] = React.useState(null);
+  const views = useViews();
   // Bala, Dec 15, 2026: arrange Shorts by view count descending.
   // Sorted from views.json at render; ties keep book order (stable sort),
   // and before the fetch settles (or if it fails) book order shows.
@@ -1019,6 +1069,47 @@ function ShortsRow() {
   }, fmtViews(views[short.id])) : null), React.createElement("span", {
     className: "shortname"
   }, short.name)))));
+}
+function FilmsRow() {
+  const [playing, setPlaying] = React.useState(null);
+  const views = useViews();
+  const ordered = views ? FILMS.slice().sort((a, b) => (views[b.id] || 0) - (views[a.id] || 0)) : FILMS;
+  return React.createElement(React.Fragment, null, React.createElement("h3", null, "Chapter Films"), React.createElement("div", {
+    className: "filmsrow"
+  }, ordered.map(film => React.createElement("div", {
+    className: "shortcard filmcard",
+    key: film.id
+  }, playing === film.id ? React.createElement("div", {
+    className: "shortframe filmframe"
+  }, React.createElement("iframe", {
+    src: "https://www.youtube.com/embed/" + film.id + "?autoplay=1&rel=0",
+    title: film.name + " \u2014 chapter film",
+    allow: "accelerometer; autoplay; encrypted-media; picture-in-picture",
+    allowFullScreen: true
+  })) : React.createElement("button", {
+    type: "button",
+    className: "shortbtn filmbtn",
+    "aria-label": "Play the " + film.name + " film",
+    onClick: () => setPlaying(film.id)
+  }, React.createElement("img", {
+    src: "https://i.ytimg.com/vi/" + film.id + "/hqdefault.jpg",
+    alt: "",
+    loading: "lazy"
+  }), React.createElement("span", {
+    className: "shortplay",
+    "aria-hidden": "true"
+  }, React.createElement("svg", {
+    width: 18,
+    height: 18,
+    viewBox: "0 0 24 24",
+    fill: "#ffffff"
+  }, React.createElement("path", {
+    d: "M8 5v14l11-7z"
+  }))), views && typeof views[film.id] === 'number' ? React.createElement("span", {
+    className: "shortviews"
+  }, fmtViews(views[film.id])) : null), React.createElement("span", {
+    className: "shortname"
+  }, film.name)))));
 }
 function SubscribeButton() {
   return React.createElement("div", null, React.createElement("div", {
@@ -1138,7 +1229,7 @@ function WatchSection() {
   }, WATCH.map(item => React.createElement(LinkCard, {
     key: item.title,
     item: item
-  }))), React.createElement(ShortsRow, null), React.createElement(SubscribeButton, null)) : React.createElement("div", {
+  }))), React.createElement(FilmsRow, null), React.createElement(ShortsRow, null), React.createElement(SubscribeButton, null)) : React.createElement("div", {
     className: "soonpanel"
   }, React.createElement("p", {
     className: "big"
@@ -1255,9 +1346,10 @@ function Countdown() {
 }
 
 function InsideSection() {
+  const views = useViews();
   return React.createElement(React.Fragment, null, React.createElement("h3", null, "Inside the book"), React.createElement("div", {
     className: "chips"
-  }, IDEAS.map(i => i.demo ? React.createElement("a", {
+  }, orderedByChapterViews(IDEAS, views).map(i => i.demo ? React.createElement("a", {
     key: i.name,
     href: i.demo,
     target: "_blank",
@@ -2089,12 +2181,13 @@ function EditionToggle({
 
 function ModelsSection() {
   const [ed, setEd] = React.useState('1.0');
+  const views = useViews();
   return React.createElement(React.Fragment, null, React.createElement("h3", null, "Running models"), React.createElement(EditionToggle, {
     value: ed,
     onChange: setEd
   }), ed === '1.0' ? React.createElement("div", {
     className: "chips"
-  }, MODELS.map(i => React.createElement("a", {
+  }, orderedByChapterViews(MODELS, views).map(i => React.createElement("a", {
     key: i.name,
     href: i.demo,
     target: "_blank",
