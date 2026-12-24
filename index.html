@@ -1190,9 +1190,11 @@ function WhatsAppShareButton() {
       d: WA_GLYPH_PATH
     })), "Share"));
 }
-/* Greeting movies (Bala, Dec 13, 2026): date-gated in America/Chicago.
+/* Greeting movies (Bala, Dec 13, 2026; moved to home/Book tab Dec 24, 2026
+   so visitors see it without navigation): date-gated in America/Chicago.
    Dec 24-30, 2026 Christmas; Dec 31, 2026-Jan 8, 2027 New Year;
-   Jan 13-18, 2027 Pongal; else hidden. */
+   Jan 9-12, 2027 none; Jan 13-18, 2027 Pongal; else hidden. Each window
+   swaps/removes automatically when the next greeting is scheduled/ends. */
 function greetingForDate(d) {
   let day;
   try {
@@ -1235,7 +1237,7 @@ function WatchSection() {
   const [ed, setEd] = React.useState('1.0');
   return React.createElement(React.Fragment, null, React.createElement("h3", {
     id: "watch"
-  }, "Watch"), React.createElement(GreetingSection, null), React.createElement(EditionToggle, {
+  }, "Watch"), React.createElement(EditionToggle, {
     value: ed,
     onChange: setEd
   }), ed === '1.0' ? React.createElement(React.Fragment, null, React.createElement("div", {
@@ -2308,7 +2310,7 @@ function App() {
   }, /*#__PURE__*/React.createElement(Header, null), /*#__PURE__*/React.createElement(Tabs, {
     tab: tab,
     setTab: setTab
-  }), tab === "book" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(BookPanel, {
+  }), tab === "book" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(GreetingSection, null), /*#__PURE__*/React.createElement(BookPanel, {
     only: only
   }), /*#__PURE__*/React.createElement(InsideSection, null), /*#__PURE__*/React.createElement(VoteStrip, null), /*#__PURE__*/React.createElement(ReviewsSection, null), /*#__PURE__*/React.createElement(SubscribeButton, null), /*#__PURE__*/React.createElement(WhatsAppShareButton, null)), tab === "models" && /*#__PURE__*/React.createElement(ModelsSection, null), tab === "watch" && /*#__PURE__*/React.createElement(WatchSection, null), tab === "about" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(AboutSection, null), /*#__PURE__*/React.createElement(LinkSection, {
     id: "articles",
