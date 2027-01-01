@@ -1,6 +1,12 @@
 {
   "latest": [
     {
+      "date": "2027-01-01",
+      "tag": "Film",
+      "title": "New video: Ideas that Refused to Die Edition 1.0",
+      "link": "https://www.youtube.com/watch?v=0kHjdrtlgbc"
+    },
+    {
       "date": "2026-12-24",
       "tag": "Film",
       "title": "New video: Merry Christmas 2026 \u2014 Ideas That Refused to Die #Shorts",
@@ -41,12 +47,6 @@
       "tag": "Film",
       "title": "New video: Ideas That Refused to Die \u2014 Care in 45 Seconds #Shorts",
       "link": "https://www.youtube.com/shorts/wh5rZ_GuNUQ"
-    },
-    {
-      "date": "2026-12-10",
-      "tag": "Film",
-      "title": "New video: Ideas That Refused to Die \u2014 Appliance Passport in 45 Seconds #Shorts",
-      "link": "https://www.youtube.com/shorts/Ozj1yMnBPrU"
     }
   ],
   "upcoming": [
